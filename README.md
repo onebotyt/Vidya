@@ -69,7 +69,7 @@ All demo accounts use password: `Admin@123` (Admin) or `Password@123` (Faculty &
 The exact same responsive website codebase in `frontend/` powers:
 1. **Web Application**: Responsive desktop and mobile browsers (`manifest.webmanifest` + `sw.js`).
 2. **Windows & Linux Desktop App (Tauri)**: Native lightweight desktop client (`frontend/src-tauri/`) using OS WebView2 / WebKitGTK, built automatically via `.github/workflows/build-desktop.yml` into `.exe` / `.msi` (Windows) and `.AppImage` / `.deb` (Linux).
-   - **1-Click Download**: Click **Get Beta Testing Version → PC & Desktop** on the login page or grab installers from [GitHub Releases](https://github.com/onebotyt/VidyaOS/releases).
+   - **1-Click Direct Download**: **[VidyaOS-Setup.exe (Windows)](https://github.com/onebotyt/VidyaOS/releases/download/desktop-latest/VidyaOS-Setup.exe)** | **[VidyaOS.AppImage (Linux)](https://github.com/onebotyt/VidyaOS/releases/download/desktop-latest/VidyaOS.AppImage)** (or via **Get Beta Testing Version → PC & Desktop** on the login page).
    - **Local Tauri Build** *(requires Rust & Cargo)*:
      ```bash
      cd frontend
