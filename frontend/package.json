@@ -1,6 +1,6 @@
 {
   "name": "vidyaos-frontend",
-  "version": "1.0.165",
+  "version": "1.0.166",
   "description": "VidyaOS Institutional Campus Operating System - Modern Frontend Client & Mobile App",
   "scripts": {
     "start": "node server.js",
@@ -20,7 +20,7 @@
     "capacitor",
     "android"
   ],
-  "author": "VidyaOS Core Team",
+  "author": "Girdhar Dhami",
   "license": "ISC",
   "devDependencies": {
     "@capacitor/android": "^8.1.2",

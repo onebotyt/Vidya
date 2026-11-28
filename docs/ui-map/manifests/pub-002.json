@@ -4,8 +4,8 @@
   "role": "Public",
   "route": "/login/",
   "source_file": "frontend/login/index.html",
-  "content_hash": "8828c394643d",
-  "last_scanned": "2026-11-28T18:48:11.733Z",
+  "content_hash": "0cb965bcf04a",
+  "last_scanned": "2026-11-28T19:23:41.778Z",
   "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
   "purpose": "Single sign-on portal, role redirection, multi-device warning",
   "shell": "Auth Shell (`login/index.css`)",
@@ -99,7 +99,7 @@
     "modals": [
       {
         "id": "download-app-modal",
-        "title": "Modal Dialog",
+        "title": "Get Beta Testing Version",
         "field_count": 0
       },
       {
@@ -666,7 +666,7 @@
   "modals_catalog": [
     {
       "id": "download-app-modal",
-      "title": "Modal Dialog",
+      "title": "Get Beta Testing Version",
       "fields": [],
       "submit_action": null
     },
