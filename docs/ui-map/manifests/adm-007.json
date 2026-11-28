@@ -4,14 +4,19 @@
   "role": "Admin",
   "route": "/admin/profile.html",
   "source_file": "frontend/admin/profile/index.html",
-  "content_hash": "5504da285d33",
-  "last_scanned": "2026-11-27T14:49:44.968Z",
+  "content_hash": "1b92f694290d",
+  "last_scanned": "2026-11-28T18:34:28.015Z",
   "title": "Administrator Profile &amp; Security — VidyaOS Admin Console",
   "purpose": "Administrator credentials, password rotation, active device sessions",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
   "states": "Desktop: two-column security overview; Mobile: stacked credentials with single-tap revoke",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
     {
       "method": "POST",
       "endpoint": "/api/v1/auth/logout",
@@ -285,6 +290,7 @@
     }
   ],
   "companion_scripts": [
+    "mobile-bridge.js",
     "student/components/core/api.js",
     "student/components/core/auth.js",
     "global-components/sidebar/sidebar.js",

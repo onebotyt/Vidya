@@ -27,6 +27,8 @@ www/
 **/www/
 dist/
 **/dist/
+src-tauri/target/
+**/src-tauri/target/
 _reference_unzipped/
 **/_reference_unzipped/
 

@@ -82,13 +82,13 @@
 #define BUZZER_PIN                  14
 #define BUZZER_PWM_CHANNEL          0
 
-// 2S 3.7V Li-ion Battery Telemetry (6.4V Cutoff - 8.4V Full)
-// Connected via 100kΩ (top) / 33kΩ (bottom to GND) voltage divider -> Ratio = 4.0303
+// 2P 3.7V Li-ion Battery Telemetry with 5V Booster (3.20V Cutoff - 4.20V Full)
+// Connected via 10kΩ / 10kΩ voltage divider -> Ratio = 2.00 (4.20V max -> 2.10V ADC)
 #define BATTERY_ADC_PIN             34   // ADC1_CH6 (Input-only, Wi-Fi safe)
-#define BATTERY_DIVIDER_RATIO       4.0303f
-#define BATTERY_MIN_VOLTAGE         6.40f // 0% (3.20V per cell cutoff)
-#define BATTERY_MAX_VOLTAGE         8.40f // 100% (4.20V per cell full)
-#define BATTERY_LOW_THRESHOLD_VOLTS 6.80f // 20% Low Battery Warning (< 6.8V)
+#define BATTERY_DIVIDER_RATIO       2.00f
+#define BATTERY_MIN_VOLTAGE         3.20f // 0% (3.20V cutoff)
+#define BATTERY_MAX_VOLTAGE         4.20f // 100% (4.20V full)
+#define BATTERY_LOW_THRESHOLD_VOLTS 3.40f // 20% Low Battery Warning (< 3.40V)
 
 // ─── 3. Timing Constants & Thresholds ───────────────────────────────────────
 #define ENABLE_AUTO_SLEEP           false    // Keep awake for USB development & bench verification

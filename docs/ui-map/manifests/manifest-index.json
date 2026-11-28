@@ -1,13 +1,13 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-27T14:49:45.699Z",
+  "generated_at": "2026-11-28T18:34:28.339Z",
   "total_pages": 33,
   "totals": {
-    "buttons": 867,
-    "modals": 202,
-    "inputs": 418,
-    "apis": 304
+    "buttons": 850,
+    "modals": 199,
+    "inputs": 410,
+    "apis": 311
   },
   "pages": [
     {
@@ -15,12 +15,12 @@
       "route": "/admin/academic-structure.html",
       "title": "Academic Departments &amp; Branches — Admin Console",
       "manifest_file": "docs/ui-map/manifests/adm-001.json",
-      "content_hash": "9d421fb06b22",
+      "content_hash": "1a0972005754",
       "counts": {
         "buttons": 6,
         "modals": 2,
         "inputs": 7,
-        "apis": 6
+        "apis": 7
       }
     },
     {
@@ -28,12 +28,12 @@
       "route": "/admin/dashboard.html",
       "title": "Admin Dashboard — VidyaOS Institutional Console",
       "manifest_file": "docs/ui-map/manifests/adm-003.json",
-      "content_hash": "33c27909a70b",
+      "content_hash": "c23be2197cbb",
       "counts": {
         "buttons": 0,
         "modals": 0,
         "inputs": 0,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -41,12 +41,12 @@
       "route": "/admin/audit-logs.html",
       "title": "Institutional Audit Trail — Admin Console",
       "manifest_file": "docs/ui-map/manifests/adm-004.json",
-      "content_hash": "b63879b5124c",
+      "content_hash": "179d2d4156b5",
       "counts": {
         "buttons": 8,
         "modals": 2,
         "inputs": 5,
-        "apis": 6
+        "apis": 7
       }
     },
     {
@@ -54,12 +54,12 @@
       "route": "/admin/settings.html",
       "title": "Institution Settings — Admin Console",
       "manifest_file": "docs/ui-map/manifests/adm-006.json",
-      "content_hash": "3b4124acb492",
+      "content_hash": "9c80dad34640",
       "counts": {
         "buttons": 6,
         "modals": 0,
         "inputs": 9,
-        "apis": 6
+        "apis": 7
       }
     },
     {
@@ -67,12 +67,12 @@
       "route": "/admin/profile.html",
       "title": "Administrator Profile &amp; Security — VidyaOS Admin Console",
       "manifest_file": "docs/ui-map/manifests/adm-007.json",
-      "content_hash": "5504da285d33",
+      "content_hash": "1b92f694290d",
       "counts": {
         "buttons": 13,
         "modals": 2,
         "inputs": 11,
-        "apis": 6
+        "apis": 7
       }
     },
     {
@@ -80,12 +80,12 @@
       "route": "/admin/app-settings.html",
       "title": "Admin App Settings &amp; Preferences — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/adm-008.json",
-      "content_hash": "fc14429ddc60",
+      "content_hash": "fc3e6f40e5e5",
       "counts": {
         "buttons": 5,
         "modals": 2,
         "inputs": 0,
-        "apis": 6
+        "apis": 7
       }
     },
     {
@@ -106,24 +106,11 @@
       "route": "/faculty/esp32-devices.html",
       "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/hod-005.json",
-      "content_hash": "0afdc2f1e565",
+      "content_hash": "92dcd5a0311f",
       "counts": {
         "buttons": 43,
         "modals": 6,
         "inputs": 23,
-        "apis": 6
-      }
-    },
-    {
-      "page_id": "FAC-001",
-      "route": "/faculty/student-records/index.html (Legacy /faculty/registers.html redirects here)",
-      "title": "Student Academic Records & Dossiers — VidyaOS",
-      "manifest_file": "docs/ui-map/manifests/fac-001.json",
-      "content_hash": "206c5780dc91",
-      "counts": {
-        "buttons": 39,
-        "modals": 14,
-        "inputs": 28,
         "apis": 6
       }
     },
@@ -169,13 +156,13 @@
     {
       "page_id": "FAC-007",
       "route": "/faculty/students/index.html",
-      "title": "Students Management — VidyaOS",
+      "title": "Students &amp; Academic Records — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/fac-007.json",
-      "content_hash": "287e76aa8e09",
+      "content_hash": "3ce234a4e94c",
       "counts": {
-        "buttons": 37,
-        "modals": 7,
-        "inputs": 18,
+        "buttons": 55,
+        "modals": 18,
+        "inputs": 36,
         "apis": 7
       }
     },
@@ -294,6 +281,19 @@
         "modals": 10,
         "inputs": 18,
         "apis": 23
+      }
+    },
+    {
+      "page_id": "FAC-019",
+      "route": "/faculty/hod-archive/index.html",
+      "title": "Alumni Archive — VidyaOS",
+      "manifest_file": "docs/ui-map/manifests/fac-019.json",
+      "content_hash": "4d15f383a421",
+      "counts": {
+        "buttons": 2,
+        "modals": 0,
+        "inputs": 2,
+        "apis": 6
       }
     },
     {
@@ -418,12 +418,12 @@
       "route": "/login/",
       "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
       "manifest_file": "docs/ui-map/manifests/pub-002.json",
-      "content_hash": "af91aeb1cc9f",
+      "content_hash": "dce634fb64e4",
       "counts": {
-        "buttons": 38,
+        "buttons": 40,
         "modals": 6,
         "inputs": 20,
-        "apis": 13
+        "apis": 14
       }
     },
     {

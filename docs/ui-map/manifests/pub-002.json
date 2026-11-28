@@ -4,8 +4,8 @@
   "role": "Public",
   "route": "/login/",
   "source_file": "frontend/login/index.html",
-  "content_hash": "af91aeb1cc9f",
-  "last_scanned": "2026-11-27T14:49:45.692Z",
+  "content_hash": "dce634fb64e4",
+  "last_scanned": "2026-11-28T18:34:28.331Z",
   "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
   "purpose": "Single sign-on portal, role redirection, multi-device warning",
   "shell": "Auth Shell (`login/index.css`)",
@@ -76,6 +76,11 @@
       "method": "GET",
       "endpoint": "/api/v1/admin/settings",
       "type": "REST"
+    },
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/onebotyt/VidyaOS/releases",
+      "type": "INTERNAL"
     },
     {
       "method": "GET",
@@ -384,6 +389,22 @@
         "label": "iOS (iPhone)",
         "action": "switchDownloadTab(",
         "class": "download-tab-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-download-desktop",
+        "label": "Download Desktop App",
+        "action": "downloadDesktopApp()",
+        "class": "download-primary-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-install-pwa",
+        "label": "Install as Web App (PWA)",
+        "action": "installPwaApp()",
+        "class": "download-primary-btn",
         "data_ui": null,
         "title": null
       },

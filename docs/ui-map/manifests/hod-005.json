@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "0afdc2f1e565",
-  "last_scanned": "2026-11-27T14:49:45.030Z",
+  "content_hash": "92dcd5a0311f",
+  "last_scanned": "2026-11-28T18:34:28.043Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -130,11 +130,11 @@
       },
       {
         "id": "btn-check-esp-connect",
-        "label": "Check Connection",
+        "label": "Check Link",
         "action": "checkActiveEspConnection()",
         "class": "btn btn-secondary btn-sm",
         "data_ui": null,
-        "title": "Verify machine link"
+        "title": "Check if machine is online"
       },
       {
         "id": "btn-add-esp-terminal",
@@ -153,46 +153,6 @@
         "title": "Refresh status"
       },
       {
-        "id": "btn-scan-wifi",
-        "label": "Scan",
-        "action": "triggerScanNearbyWifi()",
-        "class": "btn btn-secondary btn-xs",
-        "data_ui": null,
-        "title": "Scan Wi-Fi"
-      },
-      {
-        "id": "btn-add-wifi-manual",
-        "label": "+ Add",
-        "action": "openAddWifiModal()",
-        "class": "btn btn-primary btn-xs",
-        "data_ui": null,
-        "title": "Add Wi-Fi"
-      },
-      {
-        "id": "btn-fallback-wifi",
-        "label": "Default Wi-Fi",
-        "action": "triggerWifiFallback()",
-        "class": "btn btn-secondary btn-xs",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "btn-open-as608-slots",
-        "label": "Memory Slots",
-        "action": "openAs608SlotManagerModal()",
-        "class": "btn btn-secondary btn-xs",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "btn-reset-wifi",
-        "label": "Reset",
-        "action": "triggerWifiReset()",
-        "class": "btn btn-outline-danger btn-xs",
-        "data_ui": null,
-        "title": null
-      },
-      {
         "id": "btn-enroll-selected-student",
         "label": "Start Fingerprint Registration",
         "action": "enrollCurrentSelectedStudent()",
@@ -202,11 +162,11 @@
       },
       {
         "id": "btn-simulate-test-scan",
-        "label": "Test Attendance Scan",
+        "label": "Test Scan",
         "action": "simulateCurrentSelectedStudent()",
         "class": "btn btn-secondary btn-xs esp-btn-test-scan",
         "data_ui": null,
-        "title": null
+        "title": "Test attendance scan for selected student"
       },
       {
         "id": "btn-remove-selected-bio",
@@ -265,6 +225,46 @@
         "title": null
       },
       {
+        "id": "btn-scan-wifi",
+        "label": "Scan",
+        "action": "triggerScanNearbyWifi()",
+        "class": "btn btn-secondary btn-xs",
+        "data_ui": null,
+        "title": "Scan nearby Wi-Fi"
+      },
+      {
+        "id": "btn-add-wifi-manual",
+        "label": "+ Add",
+        "action": "openAddWifiModal()",
+        "class": "btn btn-primary btn-xs",
+        "data_ui": null,
+        "title": "Add Wi-Fi manually"
+      },
+      {
+        "id": "btn-fallback-wifi",
+        "label": "Default",
+        "action": "triggerWifiFallback()",
+        "class": "btn btn-secondary btn-xs",
+        "data_ui": null,
+        "title": "Switch to default Wi-Fi"
+      },
+      {
+        "id": "btn-open-as608-slots",
+        "label": "Memory Slots",
+        "action": "openAs608SlotManagerModal()",
+        "class": "btn btn-secondary btn-xs",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-reset-wifi",
+        "label": "Reset",
+        "action": "triggerWifiReset()",
+        "class": "btn btn-outline-danger btn-xs",
+        "data_ui": null,
+        "title": "Reset Wi-Fi"
+      },
+      {
         "id": "tab-btn-vault",
         "label": "Student Directory 0",
         "action": "switchEspTab(",
@@ -274,7 +274,7 @@
       },
       {
         "id": "tab-btn-feed",
-        "label": "Live Attendance Feed LIVE",
+        "label": "Today's Scans LIVE",
         "action": "switchEspTab(",
         "class": "esp-tab-btn",
         "data_ui": null,
@@ -282,7 +282,7 @@
       },
       {
         "id": "tab-btn-logs",
-        "label": "Diagnostics &amp; System Logs",
+        "label": "Troubleshooting Logs",
         "action": "switchEspTab(",
         "class": "esp-tab-btn",
         "data_ui": null,
@@ -470,7 +470,7 @@
         "id": "enroll-student-search",
         "type": "search",
         "name": null,
-        "placeholder": "Search student name or roll...",
+        "placeholder": "Search name or roll...",
         "handler": "filterEnrollStudentDropdown()",
         "class": "form-control form-control-sm esp-search-input-compact"
       },
@@ -578,19 +578,6 @@
         ]
       },
       {
-        "id": "active-device-select",
-        "title": null,
-        "onchange": "onSelectActiveDevice(this.value)",
-        "class": "form-select form-select-sm",
-        "options_count": 1,
-        "sample_options": [
-          {
-            "value": "",
-            "text": "Select Machine..."
-          }
-        ]
-      },
-      {
         "id": "enroll-status-filter",
         "title": null,
         "onchange": "filterEnrollStudentDropdown()",
@@ -599,7 +586,7 @@
         "sample_options": [
           {
             "value": "pending",
-            "text": "Pending Registration"
+            "text": "Needs Registration"
           },
           {
             "value": "enrolled",
@@ -659,6 +646,19 @@
           {
             "value": "",
             "text": "Select student..."
+          }
+        ]
+      },
+      {
+        "id": "active-device-select",
+        "title": null,
+        "onchange": "onSelectActiveDevice(this.value)",
+        "class": "form-select form-select-sm",
+        "options_count": 1,
+        "sample_options": [
+          {
+            "value": "",
+            "text": "Select Machine..."
           }
         ]
       },

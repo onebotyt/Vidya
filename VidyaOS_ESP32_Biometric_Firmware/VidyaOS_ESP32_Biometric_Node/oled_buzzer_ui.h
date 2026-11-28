@@ -226,7 +226,7 @@ public:
     playTone(310, 200);
   }
 
-  // ─── 3. 2S 3.7V Battery Telemetry ─────────────────────────────────────────
+  // ─── 3. 2P 3.7V Battery Telemetry ─────────────────────────────────────────
   float readBatteryVoltage() {
     uint32_t mvSum = 0;
     for (int i = 0; i < 8; i++) {
@@ -234,7 +234,7 @@ public:
     }
     float pinVolts = (mvSum / 8.0f) / 1000.0f;
     float packVolts = pinVolts * BATTERY_DIVIDER_RATIO;
-    if (packVolts < 1.0f) return 7.85f; // Bench default if USB powered
+    if (packVolts < 1.0f) return 3.95f; // Bench default if USB powered (2P 3.7V pack)
     return packVolts;
   }
 

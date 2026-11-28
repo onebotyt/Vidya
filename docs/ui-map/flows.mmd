@@ -39,12 +39,13 @@ flowchart TD
   %% Faculty Workflow
   subgraph FACULTY["Faculty Role Scope"]
     FAC_ROOT --> FAC_DASH["FAC-002: Faculty Dashboard"]
-    FAC_ROOT --> FAC_REG["FAC-001: Consolidated Registers"]
+    FAC_ROOT --> FAC_REG["FAC-018: Consolidated Registers"]
     FAC_ROOT --> FAC_GRP["FAC-003: Class Groups"]
     FAC_ROOT --> FAC_GDT["FAC-004: Group Detail (Stream/Work/People)"]
     FAC_ROOT --> FAC_SHT["FAC-005: Continuous Sheets & Gradebook"]
     FAC_ROOT --> FAC_EVL["FAC-006: Submission Evaluation"]
-    FAC_ROOT --> FAC_STU["FAC-007: Student Approvals & Roster"]
+    FAC_ROOT --> FAC_STU["FAC-007: Students & Academic Records"]
+    FAC_ROOT --> FAC_ARC["FAC-019: Alumni & Passout Archive"]
     FAC_ROOT --> FAC_TST["FAC-008: Class Tests"]
     FAC_ROOT --> FAC_LEV["FAC-011: Leave Approvals"]
     FAC_ROOT --> FAC_FIL["FAC-012: NBA Course File"]
@@ -56,9 +57,14 @@ flowchart TD
     FAC_REG -->|Tab 3| FAC_MK["Class Tests & Marks"]
     FAC_MAT -. triggers .-> FAC_RC["Live Roll-Call Studio (QR + PIN + Log)"]
 
+    FAC_STU -->|Single View| FAC_STU_ROS["Unified Student Roster, Academic Filters, Dossiers & Exports"]
+    FAC_ARC -->|View Dossier| FAC_STU_ROS
+
     FAC_GRP -. triggers .-> UI_FORM
     FAC_GRP -. triggers .-> UI_CONFIRM
     FAC_STU -. triggers .-> UI_CONFIRM
+    FAC_STU -. triggers .-> UI_PROFILE["UI-011: GlobalProfileModal (Option B)"]
+    FAC_ARC -. triggers .-> UI_PROFILE
   end
 
   %% Student Workflow

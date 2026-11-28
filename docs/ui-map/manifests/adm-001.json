@@ -4,14 +4,19 @@
   "role": "Admin",
   "route": "/admin/academic-structure.html",
   "source_file": "frontend/admin/academic-structure/index.html",
-  "content_hash": "9d421fb06b22",
-  "last_scanned": "2026-11-27T14:49:44.859Z",
+  "content_hash": "1a0972005754",
+  "last_scanned": "2026-11-28T18:34:27.976Z",
   "title": "Academic Departments &amp; Branches — Admin Console",
   "purpose": "Department, course, semester, section and room structure management",
   "shell": "Admin Shell (`nav.css`, `nav.js`)",
   "states": "Desktop: high-density table + KPI cards; Mobile: automatic card view + sliding bottom-sheet modal",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
     {
       "method": "POST",
       "endpoint": "/api/v1/auth/logout",
@@ -225,6 +230,7 @@
     }
   ],
   "companion_scripts": [
+    "mobile-bridge.js",
     "admin/components/core/api.js",
     "admin/components/core/auth.js",
     "admin/components/icons.js",

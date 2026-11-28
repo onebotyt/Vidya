@@ -4,14 +4,19 @@
   "role": "Admin",
   "route": "/admin/audit-logs.html",
   "source_file": "frontend/admin/audit-logs/index.html",
-  "content_hash": "b63879b5124c",
-  "last_scanned": "2026-11-27T14:49:44.906Z",
+  "content_hash": "179d2d4156b5",
+  "last_scanned": "2026-11-28T18:34:27.999Z",
   "title": "Institutional Audit Trail — Admin Console",
   "purpose": "Compliance audit trail, login attempts, grade changes, ledger edits",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
   "states": "Desktop: tabular event log with timestamp filters; Mobile: stacked event timeline",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
     {
       "method": "POST",
       "endpoint": "/api/v1/auth/logout",
@@ -266,6 +271,7 @@
     }
   ],
   "companion_scripts": [
+    "mobile-bridge.js",
     "admin/components/core/api.js",
     "admin/components/core/auth.js",
     "admin/components/icons.js",

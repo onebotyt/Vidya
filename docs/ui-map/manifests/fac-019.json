@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "page_id": "FAC-019",
+  "role": "Faculty / HOD",
+  "route": "/faculty/hod-archive/index.html",
+  "source_file": "frontend/faculty/hod-archive/index.html",
+  "content_hash": "4d15f383a421",
+  "last_scanned": "2026-11-28T18:34:28.262Z",
+  "title": "Alumni Archive — VidyaOS",
+  "purpose": "Student Alumni & Passout Archive: Graduated cohorts separated from active student roster, lifetime attendance KPIs, batch filtering, CSV export, read-only Alumni Profile modal, and deep-link handoff to `FAC-007` dossier",
+  "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`, `GlobalProfileModal`)",
+  "states": "Desktop: 3 KPI cards + 8-column archive ledger; Mobile: 1-column KPI stack + horizontally scrollable table",
+  "url_parameters": [],
+  "api_contracts": [
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/auth/logout",
+      "type": "REST"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/auth/me",
+      "type": "REST"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/auth/heartbeat",
+      "type": "REST"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/notifications",
+      "type": "REST"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/:id/read",
+      "type": "REST"
+    },
+    {
+      "method": "PUT",
+      "endpoint": "/api/v1/notifications/mark-all-read",
+      "type": "REST"
+    }
+  ],
+  "layout_structure": {
+    "toolbars": [],
+    "tables": [
+      {
+        "id": "archive-table",
+        "class": "roster-table",
+        "headers": [
+          "Board PRN",
+          "Student Name",
+          "Academic Span",
+          "Final Cohort",
+          "Roll #",
+          "Attendance %",
+          "Status",
+          "Actions"
+        ]
+      }
+    ],
+    "modals": []
+  },
+  "ui_elements": {
+    "action_buttons": [
+      {
+        "id": null,
+        "label": "Export Archive CSV",
+        "action": "exportArchiveCSV()",
+        "class": "btn btn-primary btn-sm",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Reset",
+        "action": "resetFilters()",
+        "class": "btn btn-secondary btn-sm",
+        "data_ui": null,
+        "title": null
+      }
+    ],
+    "input_controls": [
+      {
+        "id": "filter-search",
+        "type": "text",
+        "name": null,
+        "placeholder": "Search by student name or PRN...",
+        "handler": "debounceSearch()",
+        "class": null
+      }
+    ],
+    "dropdown_selectors": [
+      {
+        "id": "filter-batch",
+        "title": null,
+        "onchange": "loadArchive()",
+        "class": "form-select archive-batch-select",
+        "options_count": 1,
+        "sample_options": [
+          {
+            "value": "",
+            "text": "All Graduation Batches"
+          }
+        ]
+      }
+    ]
+  },
+  "modals_catalog": [],
+  "companion_scripts": [
+    "faculty/components/core/auth.js",
+    "faculty/components/core/api.js",
+    "faculty/components/header/header.js",
+    "faculty/components/sidebar/sidebar.js",
+    "faculty/components/confirm-dialog/confirm-dialog.js",
+    "global-components/profile-modal/profile-modal.js",
+    "faculty/hod-archive/hod-archive.js"
+  ],
+  "exported_functions": [
+    "toggleAppTheme",
+    "toggleUserProfile",
+    "toggleNotifications",
+    "toggleAppsLauncher",
+    "closeAllPopovers",
+    "renderSvg",
+    "toggleDesktopSidebar",
+    "toggleSidebar",
+    "closeSidebar",
+    "closeConfirmDialog",
+    "loadBatches",
+    "loadArchive",
+    "renderKPIs",
+    "renderTable",
+    "openStudentDossier",
+    "exportArchiveCSV"
+  ]
+}

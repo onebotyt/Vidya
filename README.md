@@ -67,9 +67,20 @@ All demo accounts use password: `Admin@123` (Admin) or `Password@123` (Faculty &
 ## 📱 Mobile & 💻 Desktop Applications
 
 The exact same responsive website codebase in `frontend/` powers:
-1. **Web Application**: Responsive desktop and mobile browsers.
-2. **Mobile Application (Android APK / AAB)**: Packaged with Capacitor (`capacitor.config.json` + `mobile-bridge.js`).
-3. **Desktop Application (Windows .exe / macOS .dmg / Linux .deb)**: Packaged with Tauri (`src-tauri/` Rust WebView2 wrapper).
+1. **Web Application**: Responsive desktop and mobile browsers (`manifest.webmanifest` + `sw.js`).
+2. **Windows & Linux Desktop App (Tauri)**: Native lightweight desktop client (`frontend/src-tauri/`) using OS WebView2 / WebKitGTK, built automatically via `.github/workflows/build-desktop.yml` into `.exe` / `.msi` (Windows) and `.AppImage` / `.deb` (Linux).
+   - **1-Click Download**: Click **Get Beta Testing Version → PC & Desktop** on the login page or grab installers from [GitHub Releases](https://github.com/onebotyt/VidyaOS/releases).
+   - **Local Tauri Build** *(requires Rust & Cargo)*:
+     ```bash
+     cd frontend
+     npm run prepare:desktop
+     npm run tauri:dev    # Launch native desktop window against localhost:3000
+     npm run tauri:build  # Build Windows/Linux installers in src-tauri/target/release/bundle/
+     ```
+3. **macOS & iOS App (PWA — Zero Sideloading Required)**: Since Apple restricts unsigned third-party app sideloading from GitHub, macOS and iOS install VidyaOS natively as a **Progressive Web App (PWA)**:
+   - **macOS**: Safari **File → Add to Dock…** (or Chrome/Edge **Install VidyaOS**).
+   - **iOS / iPadOS**: Safari **Share → Add to Home Screen**.
+4. **Android Mobile App (Capacitor APK / AAB)**: Built automatically via `.github/workflows/build-android.yml` (`VidyaOS.apk`).
 
 📖 Read the complete step-by-step build & packaging guide: **[MOBILE_AND_DESKTOP_DEPLOYMENT_GUIDE.md](MOBILE_AND_DESKTOP_DEPLOYMENT_GUIDE.md)**.
 

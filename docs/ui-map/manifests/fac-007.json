@@ -4,13 +4,17 @@
   "role": "Faculty",
   "route": "/faculty/students/index.html",
   "source_file": "frontend/faculty/students/index.html",
-  "content_hash": "287e76aa8e09",
-  "last_scanned": "2026-11-27T14:49:45.228Z",
-  "title": "Students Management — VidyaOS",
-  "purpose": "Department student roster, cohort management, roll number sequencing, self-registration, 30-day trash recovery, student transfer and withdrawal workflows with zero data loss, and student profile dossier modal",
-  "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
-  "states": "Desktop: 6-column table (Avatar, Roll #, Registration No, Enrollment, Student Name with status chip, 3-dot menu with View/Transfer/Withdraw/Reactivate/Reset/Remove); Mobile: 4-column compact table (Avatar, Roll #, Student Name, 3-dot menu) with zero overflow",
-  "url_parameters": [],
+  "content_hash": "3ce234a4e94c",
+  "last_scanned": "2026-11-28T18:34:28.145Z",
+  "title": "Students &amp; Academic Records — VidyaOS",
+  "purpose": "Unified Single-Page Students Management & Academic Records Console (1 unified table + search + compact coursework panel): cohort lifecycle, roll sequencing, self-registration approvals, transfer/withdraw/reactivate, 30-day trash recovery, session/semester/batch academic filters, full student dossiers, and multi-format exports (passouts excluded)",
+  "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`, `GlobalProfileModal`)",
+  "states": "Desktop: clean 6-column roster table + 3-dot kebab menu & compact 4-column coursework drawer; Mobile: single-page compact cards with zero horizontal overflow",
+  "url_parameters": [
+    "search",
+    "dossier",
+    "tab"
+  ],
   "api_contracts": [
     {
       "method": "POST",
@@ -61,7 +65,7 @@
     ],
     "tables": [
       {
-        "id": "unnamed-table",
+        "id": "stu-students-table",
         "class": "stu-table",
         "headers": [
           "Avatar",
@@ -72,24 +76,80 @@
           "Retention",
           "Actions"
         ]
+      },
+      {
+        "id": "rec-work-table",
+        "class": "rec-table",
+        "headers": [
+          "Student",
+          "Coursework &amp; Subject",
+          "Document",
+          "Marks"
+        ]
+      },
+      {
+        "id": "unnamed-table",
+        "class": "rec-excel-table",
+        "headers": [
+          "Sem",
+          "Name",
+          "A.NO",
+          "Marks",
+          "SuDate",
+          "Doc"
+        ]
+      },
+      {
+        "id": "unnamed-table",
+        "class": "rec-excel-table",
+        "headers": [
+          "Sem",
+          "Name",
+          "T.NO",
+          "Marks",
+          "SuDate",
+          "Doc"
+        ]
+      },
+      {
+        "id": "unnamed-table",
+        "class": "rec-excel-table",
+        "headers": [
+          "Sem",
+          "Name",
+          "P.NO",
+          "Marks",
+          "SuDate",
+          "Doc"
+        ]
+      },
+      {
+        "id": "rec-matrix-table",
+        "class": "rec-matrix-table",
+        "headers": [
+          "Month",
+          "Name",
+          "Held",
+          "Att",
+          "Abs",
+          "%",
+          "Status"
+        ]
+      },
+      {
+        "id": "unnamed-table",
+        "class": "rec-subtable",
+        "headers": [
+          "Document Title",
+          "Category",
+          "File Name",
+          "Size",
+          "Uploaded Date",
+          "Action"
+        ]
       }
     ],
     "modals": [
-      {
-        "id": "modal-student-details",
-        "title": "Student Profile: Student",
-        "field_count": 0
-      },
-      {
-        "id": "detail-modal-tabs",
-        "title": "Modal Dialog",
-        "field_count": 0
-      },
-      {
-        "id": "detail-stu-avatar",
-        "title": "Modal Dialog",
-        "field_count": 0
-      },
       {
         "id": "modal-add-student",
         "title": "Modal Dialog",
@@ -109,11 +169,89 @@
         "id": "modal-bulk-success",
         "title": "Modal Dialog",
         "field_count": 0
+      },
+      {
+        "id": "modal-student-dossier",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "dossier-export-drawer",
+        "title": "Modal Dialog",
+        "field_count": 5
+      },
+      {
+        "id": "modal-document-preview",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-marks-mobile",
+        "title": "Marks\n            Details",
+        "field_count": 0
+      },
+      {
+        "id": "mob-marks-assessment",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "mob-marks-score",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "mob-marks-pct",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "mob-marks-status",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "mob-marks-feedback",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-cohort-export",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-export-records",
+        "title": "Export & View Classwork",
+        "field_count": 0
+      },
+      {
+        "id": "export-classwork-type",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-sheet-preview",
+        "title": "Internal Evaluation Sheet",
+        "field_count": 0
+      },
+      {
+        "id": "sheet-preview-container",
+        "title": "Modal Dialog",
+        "field_count": 0
       }
     ]
   },
   "ui_elements": {
     "action_buttons": [
+      {
+        "id": "btn-export-cohort-header",
+        "label": "Export Records",
+        "action": "openCohortExportModal()",
+        "class": "btn-stu-outline",
+        "data_ui": null,
+        "title": "Export all student records matching active filters"
+      },
       {
         "id": null,
         "label": "Trash Bin 0",
@@ -179,6 +317,22 @@
         "title": "Students in Trash Bin (30-day recovery)"
       },
       {
+        "id": "stu-search-clear-btn",
+        "label": "&times;",
+        "action": "clearUnifiedSearch()",
+        "class": "btn-search-clear",
+        "data_ui": null,
+        "title": "Clear search"
+      },
+      {
+        "id": "btn-toggle-filters",
+        "label": "Filters 0",
+        "action": "toggleAdvancedFilters()",
+        "class": "btn-rec-filter-toggle",
+        "data_ui": null,
+        "title": "Toggle Session, Semester & Batch Filters"
+      },
+      {
         "id": null,
         "label": "Add Student",
         "action": "openAddStudentModal()",
@@ -193,6 +347,14 @@
         "class": "btn-stu-outline",
         "data_ui": null,
         "title": "Bulk Import via CSV"
+      },
+      {
+        "id": "btn-reset-filters",
+        "label": "Reset",
+        "action": "resetUnifiedFilters()",
+        "class": "btn-rec-clear",
+        "data_ui": null,
+        "title": "Reset all filters"
       },
       {
         "id": null,
@@ -219,116 +381,12 @@
         "title": null
       },
       {
-        "id": null,
-        "label": "&times;",
-        "action": "closeStudentDetailsModal()",
-        "class": "btn-modal-close",
+        "id": "btn-export-records",
+        "label": "Export",
+        "action": "openClassworkExportModal()",
+        "class": "btn-rec-export-section",
         "data_ui": null,
-        "title": "Close details"
-      },
-      {
-        "id": null,
-        "label": "Profile Info",
-        "action": "switchDetailTab(",
-        "class": "stu-modal-tab active",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": null,
-        "label": "Academic Record",
-        "action": "switchDetailTab(",
-        "class": "stu-modal-tab",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": null,
-        "label": "Attendance",
-        "action": "switchDetailTab(",
-        "class": "stu-modal-tab",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": null,
-        "label": "Contact &amp; Status",
-        "action": "switchDetailTab(",
-        "class": "stu-modal-tab",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "detail-btn-delete",
-        "label": "Remove Student",
-        "action": "detailDeleteStudent()",
-        "class": "btn-stu-compact danger",
-        "data_ui": null,
-        "title": "Remove student from roster"
-      },
-      {
-        "id": null,
-        "label": "Reset Password",
-        "action": "detailResetPassword()",
-        "class": "btn-stu-outline",
-        "data_ui": null,
-        "title": "Reset student password"
-      },
-      {
-        "id": null,
-        "label": "Close",
-        "action": "closeStudentDetailsModal()",
-        "class": "btn-stu-outline",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "detail-btn-transfer",
-        "label": "Transfer",
-        "action": "detailTransferStudent()",
-        "class": "btn-stu-outline",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "detail-btn-withdraw",
-        "label": "Withdraw",
-        "action": "detailWithdrawStudent()",
-        "class": "btn-stu-outline",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "detail-btn-reactivate",
-        "label": "Re-Activate",
-        "action": "detailReactivateStudent()",
-        "class": "btn-stu-compact",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "detail-btn-edit",
-        "label": "Edit Student",
-        "action": "setStudentModalEditMode(true)",
-        "class": "btn-stu-compact",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": null,
-        "label": "Cancel",
-        "action": "setStudentModalEditMode(false)",
-        "class": "btn-stu-compact-cancel",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": "btn-save-edit-student",
-        "label": "Save Changes",
-        "action": null,
-        "class": "btn-stu-compact-save",
-        "data_ui": null,
-        "title": null
+        "title": "Export or View Evaluation Sheets"
       },
       {
         "id": null,
@@ -409,6 +467,222 @@
         "class": "btn-stu-compact",
         "data_ui": null,
         "title": null
+      },
+      {
+        "id": "btn-profile-export",
+        "label": "Bio-Data",
+        "action": "toggleProfileExportMenu(event)",
+        "class": "btn-rec-export-profile",
+        "data_ui": null,
+        "title": "Export Student Bio-Data & Personal Details"
+      },
+      {
+        "id": null,
+        "label": "Bio-Data Sheet (PDF)",
+        "action": "exportStudentPersonalDetails(",
+        "class": null,
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Demographics (.xlsx)",
+        "action": "exportStudentPersonalDetails(",
+        "class": null,
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Bio-Data Word (.doc)",
+        "action": "exportStudentPersonalDetails(",
+        "class": null,
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "&times;",
+        "action": "closeDossierModal()",
+        "class": "btn-modal-close",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "tab-item-assignments",
+        "label": "Coursework --",
+        "action": "selectDossierSection(",
+        "class": "rec-section-tab-item active",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "tab-item-tests",
+        "label": "Exams --",
+        "action": "selectDossierSection(",
+        "class": "rec-section-tab-item",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "tab-item-labs",
+        "label": "Practicals --",
+        "action": "selectDossierSection(",
+        "class": "rec-section-tab-item",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "tab-item-attendance",
+        "label": "Attendance 100%",
+        "action": "selectDossierSection(",
+        "class": "rec-section-tab-item",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "tab-item-documents",
+        "label": "Other Documents 0 Files",
+        "action": "selectDossierSection(",
+        "class": "rec-section-tab-item",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-toggle-export-options",
+        "label": "Export Options (8) ▾",
+        "action": "toggleDossierExportDrawer()",
+        "class": "btn-rec-outline btn-toggle-export-options",
+        "data_ui": null,
+        "title": "Configure formats and data sections to export"
+      },
+      {
+        "id": null,
+        "label": "Close",
+        "action": "closeDossierModal()",
+        "class": "btn-rec-outline",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Export Selected",
+        "action": "executeSingleStudentExport()",
+        "class": "btn-rec-solid",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "✕",
+        "action": "closeDocumentPreview()",
+        "class": "btn-rec-modal-close",
+        "data_ui": null,
+        "title": "Close Preview"
+      },
+      {
+        "id": null,
+        "label": "&times;",
+        "action": "closeMobileMarksModal()",
+        "class": "btn-rec-modal-close",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "mob-marks-open-dossier",
+        "label": "Open Complete Academic Dossier",
+        "action": null,
+        "class": "btn-rec-solid",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "&times;",
+        "action": "closeCohortExportModal()",
+        "class": "btn-modal-close",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Cancel",
+        "action": "closeCohortExportModal()",
+        "class": "btn-rec-outline",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Download Cohort Records",
+        "action": null,
+        "class": "btn-rec-solid",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "&times;",
+        "action": "closeClassworkExportModal()",
+        "class": "btn-modal-close",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Cancel",
+        "action": "closeClassworkExportModal()",
+        "class": "btn-rec-outline",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-view-sheet",
+        "label": "View",
+        "action": "triggerViewClassworkSheet()",
+        "class": "btn-rec-secondary",
+        "data_ui": null,
+        "title": "View evaluation sheet on PC"
+      },
+      {
+        "id": "btn-export-sheet",
+        "label": "Export",
+        "action": "triggerExportClassworkSheet()",
+        "class": "btn-rec-solid",
+        "data_ui": null,
+        "title": "Download evaluation sheet in selected format"
+      },
+      {
+        "id": "btn-preview-export-excel",
+        "label": "Excel (.xlsx)",
+        "action": "downloadPreviewSheet(",
+        "class": "btn-sheet-action-pill",
+        "data_ui": null,
+        "title": "Download formatted Excel workbook"
+      },
+      {
+        "id": "btn-preview-export-pdf",
+        "label": "PDF (.pdf)",
+        "action": "downloadPreviewSheet(",
+        "class": "btn-sheet-action-pill",
+        "data_ui": null,
+        "title": "Download print-isolated PDF"
+      },
+      {
+        "id": "btn-preview-export-word",
+        "label": "Word (.docx)",
+        "action": "downloadPreviewSheet(",
+        "class": "btn-sheet-action-pill",
+        "data_ui": null,
+        "title": "Download Word Document"
+      },
+      {
+        "id": null,
+        "label": "&times;",
+        "action": "closeSheetPreviewModal()",
+        "class": "btn-modal-close",
+        "data_ui": null,
+        "title": null
       }
     ],
     "input_controls": [
@@ -424,7 +698,7 @@
         "id": "student-search",
         "type": "search",
         "name": null,
-        "placeholder": "Search by name, roll, UBTER roll no...",
+        "placeholder": "Search student, roll, work or subject...",
         "handler": null,
         "class": null
       },
@@ -435,54 +709,6 @@
         "placeholder": null,
         "handler": "toggleSelectAllTrash(this.checked)",
         "class": "stu-checkbox"
-      },
-      {
-        "id": "edit-stu-id",
-        "type": "hidden",
-        "name": null,
-        "placeholder": null,
-        "handler": null,
-        "class": null
-      },
-      {
-        "id": "edit-stu-name",
-        "type": "text",
-        "name": null,
-        "placeholder": "Full Name",
-        "handler": null,
-        "class": "stu-compact-input stu-edit-mode"
-      },
-      {
-        "id": "edit-chk-enroll-not-available",
-        "type": "checkbox",
-        "name": null,
-        "placeholder": null,
-        "handler": null,
-        "class": null
-      },
-      {
-        "id": "edit-stu-enroll",
-        "type": "text",
-        "name": null,
-        "placeholder": "11-digit numeric",
-        "handler": null,
-        "class": "stu-compact-input stu-mono-input"
-      },
-      {
-        "id": "edit-stu-reg",
-        "type": "text",
-        "name": null,
-        "placeholder": "e.g. 24101054001",
-        "handler": null,
-        "class": "stu-compact-input stu-mono-input uppercase stu-edit-mode"
-      },
-      {
-        "id": "edit-stu-roll",
-        "type": "text",
-        "name": null,
-        "placeholder": "01",
-        "handler": null,
-        "class": "stu-compact-input stu-mono-input"
       },
       {
         "id": "add-stu-name",
@@ -531,60 +757,218 @@
         "placeholder": "e.g. 9876543210",
         "handler": null,
         "class": null
+      },
+      {
+        "id": "check-sem-all",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "toggleSelectAllSemesters(this.checked)",
+        "class": null
+      },
+      {
+        "id": "export-inc-tests",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-inc-assignments",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-inc-labs",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-inc-attendance",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-inc-documents",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-single-pdf",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-single-doc",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "export-single-excel",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "updateDossierExportBadge()",
+        "class": null
+      },
+      {
+        "id": "cohort-fmt-excel",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": null,
+        "class": null
+      },
+      {
+        "id": "cohort-fmt-pdf",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": null,
+        "class": null
+      },
+      {
+        "id": "cohort-fmt-doc",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": null,
+        "class": null
+      },
+      {
+        "id": "fmt-xlsx",
+        "type": "radio",
+        "name": "export-classwork-fmt",
+        "placeholder": null,
+        "handler": null,
+        "class": null
+      },
+      {
+        "id": "fmt-pdf",
+        "type": "radio",
+        "name": "export-classwork-fmt",
+        "placeholder": null,
+        "handler": null,
+        "class": null
+      },
+      {
+        "id": "fmt-docx",
+        "type": "radio",
+        "name": "export-classwork-fmt",
+        "placeholder": null,
+        "handler": null,
+        "class": null
       }
     ],
     "dropdown_selectors": [
       {
-        "id": "edit-stu-sem",
+        "id": "filter-session",
         "title": null,
-        "onchange": null,
-        "class": "stu-compact-input stu-compact-select stu-edit-mode",
-        "options_count": 6,
+        "onchange": "onUnifiedAcademicFilterChange()",
+        "class": null,
+        "options_count": 1,
         "sample_options": [
           {
-            "value": "1",
-            "text": "Sem 1 (Year 1)"
-          },
-          {
-            "value": "2",
-            "text": "Sem 2 (Year 1)"
-          },
-          {
-            "value": "3",
-            "text": "Sem 3 (Year 2)"
-          },
-          {
-            "value": "4",
-            "text": "Sem 4 (Year 2)"
-          },
-          {
-            "value": "5",
-            "text": "Sem 5 (Year 3)"
-          },
-          {
-            "value": "6",
-            "text": "Sem 6 (Year 3)"
+            "value": "",
+            "text": "Current Session"
           }
         ]
       },
       {
-        "id": "edit-stu-status",
+        "id": "filter-semester",
         "title": null,
-        "onchange": null,
-        "class": "stu-compact-input stu-compact-select stu-edit-mode",
-        "options_count": 3,
+        "onchange": "onUnifiedAcademicFilterChange()",
+        "class": null,
+        "options_count": 7,
         "sample_options": [
           {
-            "value": "Active",
-            "text": "Active"
+            "value": "",
+            "text": "All Semesters"
           },
           {
-            "value": "Transferred",
+            "value": "1",
+            "text": "Sem 1"
+          },
+          {
+            "value": "2",
+            "text": "Sem 2"
+          },
+          {
+            "value": "3",
+            "text": "Sem 3"
+          },
+          {
+            "value": "4",
+            "text": "Sem 4"
+          },
+          {
+            "value": "5",
+            "text": "Sem 5"
+          },
+          {
+            "value": "6",
+            "text": "Sem 6"
+          }
+        ]
+      },
+      {
+        "id": "filter-batch",
+        "title": null,
+        "onchange": "onUnifiedAcademicFilterChange()",
+        "class": null,
+        "options_count": 1,
+        "sample_options": [
+          {
+            "value": "",
+            "text": "All Batches"
+          }
+        ]
+      },
+      {
+        "id": "filter-status",
+        "title": null,
+        "onchange": "onUnifiedAcademicFilterChange()",
+        "class": null,
+        "options_count": 5,
+        "sample_options": [
+          {
+            "value": "active",
+            "text": "Active Enrolled"
+          },
+          {
+            "value": "all",
+            "text": "All (Active &amp; Inactive)"
+          },
+          {
+            "value": "transferred",
             "text": "Transferred"
           },
           {
-            "value": "Withdrawn",
+            "value": "withdrawn",
             "text": "Withdrawn"
+          },
+          {
+            "value": "inactive",
+            "text": "Inactive"
           }
         ]
       },
@@ -620,28 +1004,179 @@
             "text": "Sem 6 (Year 3)"
           }
         ]
+      },
+      {
+        "id": "dossier-section-select",
+        "title": null,
+        "onchange": "selectDossierSection(this.value)",
+        "class": "rec-section-select",
+        "options_count": 5,
+        "sample_options": [
+          {
+            "value": "assignments",
+            "text": "Coursework (0/0)"
+          },
+          {
+            "value": "tests",
+            "text": "Exams (0/0)"
+          },
+          {
+            "value": "labs",
+            "text": "Practicals (0/0)"
+          },
+          {
+            "value": "attendance",
+            "text": "Attendance (100%)"
+          },
+          {
+            "value": "documents",
+            "text": "Other Documents (0 Files)"
+          }
+        ]
+      },
+      {
+        "id": "export-cohort-session",
+        "title": null,
+        "onchange": "onExportSessionChange(this.value)",
+        "class": null,
+        "options_count": 0,
+        "sample_options": []
+      },
+      {
+        "id": "export-cohort-batch",
+        "title": null,
+        "onchange": null,
+        "class": null,
+        "options_count": 0,
+        "sample_options": []
+      },
+      {
+        "id": "export-cohort-year",
+        "title": null,
+        "onchange": null,
+        "class": null,
+        "options_count": 4,
+        "sample_options": [
+          {
+            "value": "",
+            "text": "All Years"
+          },
+          {
+            "value": "1",
+            "text": "1st Year"
+          },
+          {
+            "value": "2",
+            "text": "2nd Year"
+          },
+          {
+            "value": "3",
+            "text": "3rd Year"
+          }
+        ]
+      },
+      {
+        "id": "export-cohort-semester",
+        "title": null,
+        "onchange": null,
+        "class": null,
+        "options_count": 7,
+        "sample_options": [
+          {
+            "value": "",
+            "text": "All Semesters"
+          },
+          {
+            "value": "1",
+            "text": "Sem 1"
+          },
+          {
+            "value": "2",
+            "text": "Sem 2"
+          },
+          {
+            "value": "3",
+            "text": "Sem 3"
+          },
+          {
+            "value": "4",
+            "text": "Sem 4"
+          },
+          {
+            "value": "5",
+            "text": "Sem 5"
+          },
+          {
+            "value": "6",
+            "text": "Sem 6"
+          }
+        ]
+      },
+      {
+        "id": "export-classwork-type",
+        "title": null,
+        "onchange": "onExportClassworkTypeChange(this.value)",
+        "class": null,
+        "options_count": 5,
+        "sample_options": [
+          {
+            "value": "ALL_TESTS",
+            "text": "All Unit Tests (Test 1 to N Combined)"
+          },
+          {
+            "value": "TEST_1",
+            "text": "Unit Test 1 (Database Systems Architecture)"
+          },
+          {
+            "value": "TEST_2",
+            "text": "Unit Test 2 (Advanced SQL & Relational Models)"
+          },
+          {
+            "value": "ASSIGNMENT",
+            "text": "Theory Coursework & Assignments"
+          },
+          {
+            "value": "PRACTICAL",
+            "text": "Practical / Lab Journal Records"
+          }
+        ]
+      },
+      {
+        "id": "export-classwork-semester",
+        "title": null,
+        "onchange": null,
+        "class": null,
+        "options_count": 6,
+        "sample_options": [
+          {
+            "value": "5",
+            "text": "Semester 5 (IT Year 3)"
+          },
+          {
+            "value": "1",
+            "text": "Semester 1 (IT Year 1)"
+          },
+          {
+            "value": "2",
+            "text": "Semester 2 (IT Year 1)"
+          },
+          {
+            "value": "3",
+            "text": "Semester 3 (IT Year 2)"
+          },
+          {
+            "value": "4",
+            "text": "Semester 4 (IT Year 2)"
+          },
+          {
+            "value": "6",
+            "text": "Semester 6 (IT Year 3)"
+          }
+        ]
       }
     ]
   },
   "modals_catalog": [
-    {
-      "id": "modal-student-details",
-      "title": "Student Profile: Student",
-      "fields": [],
-      "submit_action": null
-    },
-    {
-      "id": "detail-modal-tabs",
-      "title": "Modal Dialog",
-      "fields": [],
-      "submit_action": null
-    },
-    {
-      "id": "detail-stu-avatar",
-      "title": "Modal Dialog",
-      "fields": [],
-      "submit_action": null
-    },
     {
       "id": "modal-add-student",
       "title": "Modal Dialog",
@@ -665,16 +1200,109 @@
       "title": "Modal Dialog",
       "fields": [],
       "submit_action": null
+    },
+    {
+      "id": "modal-student-dossier",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "dossier-export-drawer",
+      "title": "Modal Dialog",
+      "fields": [
+        "export-inc-tests",
+        "export-inc-assignments",
+        "export-inc-labs",
+        "export-inc-attendance",
+        "export-inc-documents"
+      ],
+      "submit_action": null
+    },
+    {
+      "id": "modal-document-preview",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "modal-marks-mobile",
+      "title": "Marks\n            Details",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "mob-marks-assessment",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "mob-marks-score",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "mob-marks-pct",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "mob-marks-status",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "mob-marks-feedback",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "modal-cohort-export",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "modal-export-records",
+      "title": "Export & View Classwork",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "export-classwork-type",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "modal-sheet-preview",
+      "title": "Internal Evaluation Sheet",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "sheet-preview-container",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
     }
   ],
   "companion_scripts": [
+    "faculty/components/core/exceljs.min.js",
     "faculty/components/core/api.js",
     "faculty/components/core/auth.js",
     "faculty/components/icons.js",
     "faculty/components/sidebar/sidebar.js",
     "faculty/components/header/header.js",
     "faculty/components/delete-modal/delete-modal.js",
-    "faculty/students/students.js"
+    "global-components/profile-modal/profile-modal.js",
+    "faculty/students/students.js",
+    "faculty/students/records-studio.js"
   ],
   "exported_functions": [
     "toggleAppTheme",

@@ -1,8 +1,8 @@
 # VidyaOS — Frontend UI Memory Map
 
-Last audited: 2026-10-29
-Source revision: Milestone 410 / Complete In-Folder Isolation for Admin & Faculty
-Coverage: Admin 7/7 (100% Isolated) | HOD 3/3 (100% Isolated) | Faculty 14/14 (100% Isolated) | Student 8/8 (100%) | Auth & System 3/3 (100%)
+Last audited: 2026-11-28
+Source revision: Milestone 605 / Consolidated Students & Academic Records + Shared GlobalProfileModal + Alumni Archive Separation
+Coverage: Admin 7/7 (100% Isolated) | HOD 5/5 (100% Isolated) | Faculty 15/15 (FAC-001 retired into FAC-007, FAC-019 Alumni Archive) | Student 8/8 (100%) | Auth & System 3/3 (100%)
 
 ## Start here
 - Pages inventory: [pages.md](pages.md)
