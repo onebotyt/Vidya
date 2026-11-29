@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "597bb99597dc",
-  "last_scanned": "2026-11-29T18:38:33.431Z",
+  "content_hash": "1c47445077a0",
+  "last_scanned": "2026-11-29T19:24:15.816Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -61,16 +61,6 @@
           "Class / Year",
           "Fingerprint Status",
           "Actions"
-        ]
-      },
-      {
-        "id": "unnamed-table",
-        "class": "table",
-        "headers": [
-          "Select",
-          "Network Name",
-          "Signal",
-          "Security"
         ]
       },
       {
@@ -555,12 +545,28 @@
         "class": "form-control"
       },
       {
+        "id": "scanned-wifi-ssid",
+        "type": "text",
+        "name": null,
+        "placeholder": "Select a network above or enter SSID",
+        "handler": null,
+        "class": "form-control"
+      },
+      {
         "id": "scanned-wifi-password",
         "type": "password",
         "name": null,
         "placeholder": "Enter Wi-Fi password",
         "handler": null,
         "class": "form-control"
+      },
+      {
+        "id": "scanned-wifi-is-default",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": null,
+        "class": null
       },
       {
         "id": "manual-wifi-ssid",
