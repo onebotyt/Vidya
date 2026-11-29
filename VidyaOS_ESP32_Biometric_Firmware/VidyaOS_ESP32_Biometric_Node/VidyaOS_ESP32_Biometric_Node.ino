@@ -55,6 +55,7 @@ String defaultWifiSsid      = DEFAULT_FACTORY_WIFI_SSID;
 String defaultWifiPass      = DEFAULT_FACTORY_WIFI_PASS;
 String fallbackWifiSsid     = FALLBACK_WIFI_SSID;
 String fallbackWifiPass     = FALLBACK_WIFI_PASS;
+uint32_t fallbackTimeoutMs  = 10000UL;
 String activeDeviceUid      = DEVICE_UID;
 String activeAesSecret      = DEVICE_AES_SECRET;
 String activeServerUrl      = VIDYAOS_SERVER_BASE_URL;
@@ -740,6 +741,28 @@ void handleSwitchWifiCommand(JsonObject cmd) {
 }
 
 void handleFallbackWifiCommand(JsonObject cmd) {
+  JsonObject payload = cmd["payload"].is<JsonObject>() ? cmd["payload"].as<JsonObject>() : cmd;
+  String fbSsid = payload["ssid"] | "";
+  String fbPass = payload["password"] | "";
+  uint32_t fbSec = payload["fallback_timeout_sec"] | 0;
+
+  if (fbSsid.length() > 0) {
+    if (fbSec < 5) fbSec = 10;
+    if (fbSec > 120) fbSec = 120;
+    wifiPrefs.putString("fb_ssid", fbSsid);
+    wifiPrefs.putString("fb_pass", fbPass);
+    wifiPrefs.putUInt("fb_timeout_sec", fbSec);
+    fallbackWifiSsid = fbSsid;
+    fallbackWifiPass = fbPass;
+    fallbackTimeoutMs = fbSec * 1000UL;
+    Serial.printf("[WiFi] Fallback Wi-Fi updated: %s (timeout: %lu ms)\n", fbSsid.c_str(), (unsigned long)fallbackTimeoutMs);
+    ui.setSuccessLed(true);
+    ui.playTone(1800, 180);
+    delay(250);
+    ui.setSuccessLed(false);
+    return;
+  }
+
   bool ok = connectToNetwork(defaultWifiSsid, defaultWifiPass, WIFI_FALLBACK_TIMEOUT_MS);
   if (ok) {
     currentConnectedSsid = defaultWifiSsid;
@@ -1012,6 +1035,10 @@ void backgroundWifiSyncTask(void* pvParameters) {
     fallbackWifiSsid = savedFbSsid;
     fallbackWifiPass = savedFbPass;
   }
+  uint32_t savedFbSec = wifiPrefs.getUInt("fb_timeout_sec", 10);
+  if (savedFbSec < 5) savedFbSec = 5;
+  if (savedFbSec > 120) savedFbSec = 120;
+  fallbackTimeoutMs = savedFbSec * 1000UL;
 
   WiFi.persistent(false);
   WiFi.disconnect(true, true);
@@ -1041,7 +1068,8 @@ void backgroundWifiSyncTask(void* pvParameters) {
       ui.setWifiLed(wifiBlinkState);
       ui.setLowBattLed(true);
 
-      if (millis() - wifiAttemptStartMs >= 10000UL) {
+      uint32_t waitMs = tryFallback ? 15000UL : fallbackTimeoutMs;
+      if (millis() - wifiAttemptStartMs >= waitMs) {
         wifiAttemptStartMs = millis();
         WiFi.disconnect(false, false);
         delay(200);

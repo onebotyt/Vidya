@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "1c47445077a0",
-  "last_scanned": "2026-11-29T19:24:15.816Z",
+  "content_hash": "f305ec65e2ed",
+  "last_scanned": "2026-11-29T19:35:29.953Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -225,10 +225,18 @@
       {
         "id": "btn-add-wifi-manual",
         "label": "+ Add",
-        "action": "openAddWifiModal()",
+        "action": "openAddWifiModal(false)",
         "class": "btn btn-primary btn-xs",
         "data_ui": null,
         "title": "Add Wi-Fi manually"
+      },
+      {
+        "id": "btn-add-fallback-wifi",
+        "label": "+ Fallback",
+        "action": "openAddWifiModal(true)",
+        "class": "btn btn-secondary btn-xs",
+        "data_ui": null,
+        "title": "Configure Fallback Wi-Fi & Timeout"
       },
       {
         "id": "btn-fallback-wifi",
@@ -589,8 +597,24 @@
         "type": "checkbox",
         "name": null,
         "placeholder": null,
-        "handler": null,
+        "handler": "if(this.checked){document.getElementById(",
         "class": null
+      },
+      {
+        "id": "manual-wifi-is-fallback",
+        "type": "checkbox",
+        "name": null,
+        "placeholder": null,
+        "handler": "if(this.checked){document.getElementById(",
+        "class": null
+      },
+      {
+        "id": "manual-wifi-fallback-timeout",
+        "type": "number",
+        "name": null,
+        "placeholder": "10",
+        "handler": null,
+        "class": "form-control"
       },
       {
         "id": "manual-wifi-switch-now",
