@@ -5,7 +5,7 @@
   "route": "/login/",
   "source_file": "frontend/login/index.html",
   "content_hash": "bd4e8cb9624c",
-  "last_scanned": "2026-11-29T09:59:20.435Z",
+  "last_scanned": "2026-11-29T10:03:05.486Z",
   "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
   "purpose": "Single sign-on portal, role redirection, multi-device warning",
   "shell": "Auth Shell (`login/index.css`)",

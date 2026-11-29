@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "094ce5c1a387",
-  "last_scanned": "2026-11-29T09:59:20.330Z",
+  "content_hash": "29796fd47338",
+  "last_scanned": "2026-11-29T10:03:05.394Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -250,6 +250,11 @@
       {
         "id": "btn-easy-apply-row",
         "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-formula-help",
+        "title": "Plain Formula Help Guide",
         "field_count": 0
       },
       {
@@ -1020,6 +1025,14 @@
         "title": "Convert &amp; view all formulas in this sheet in Plain English"
       },
       {
+        "id": "btn-formula-help-ribbon",
+        "label": "? Help Guide",
+        "action": "openFormulaHelpModal()",
+        "class": "excel-action-btn-large",
+        "data_ui": null,
+        "title": "Beginner-friendly Plain Formula Guide &amp; Examples"
+      },
+      {
         "id": null,
         "label": "SUM()",
         "action": "insertFormulaTemplate(",
@@ -1314,6 +1327,14 @@
         "class": "btn-formula-action fx",
         "data_ui": null,
         "title": "Insert Function (fx)"
+      },
+      {
+        "id": "btn-formula-help",
+        "label": "? Help",
+        "action": "openFormulaHelpModal()",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": "Plain Formula Help &amp; Examples"
       },
       {
         "id": "btn-formula-fill-all",
@@ -1935,6 +1956,30 @@
         "id": "btn-easy-apply-all",
         "label": "Apply to All Rows",
         "action": "applyEasyFormula(true)",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Icon Button",
+        "action": "closeFormulaHelpModal()",
+        "class": "btn btn-secondary btn-sm",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Close",
+        "action": "closeFormulaHelpModal()",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Open Easy Formula",
+        "action": "closeFormulaHelpModal(); openEasyFormulaModal();",
         "class": "excel-tool-btn active",
         "data_ui": null,
         "title": null
@@ -3078,6 +3123,12 @@
       "title": "Modal Dialog",
       "fields": [],
       "submit_action": "closeEasyFormulaModal()"
+    },
+    {
+      "id": "modal-formula-help",
+      "title": "Plain Formula Help Guide",
+      "fields": [],
+      "submit_action": null
     },
     {
       "id": "modal-insert-function",
