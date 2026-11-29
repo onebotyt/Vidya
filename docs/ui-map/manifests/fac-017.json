@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "bf0e27a23851",
-  "last_scanned": "2026-11-29T09:31:58.383Z",
+  "content_hash": "148b210a41a2",
+  "last_scanned": "2026-11-29T09:40:16.748Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -1316,6 +1316,14 @@
         "title": "Insert Function (fx)"
       },
       {
+        "id": "btn-formula-fill-all",
+        "label": "Fill Down ↓",
+        "action": "fillActiveFormulaDown()",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": "Copy this cell"
+      },
+      {
         "id": "btn-formula-plain-toggle",
         "label": "Plain English: ON",
         "action": "togglePlainEnglishFormulaMode()",
@@ -1864,6 +1872,46 @@
         "label": "Icon Button",
         "action": "closeEasyFormulaModal()",
         "class": "btn btn-secondary btn-sm",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "+ Add",
+        "action": "applyEasyPreset(",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "(A + B) / N (Average)",
+        "action": "applyEasyPreset(",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Best 2 of 3",
+        "action": "applyEasyPreset(",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Percentage (%)",
+        "action": "applyEasyPreset(",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "= Total",
+        "action": "applyEasyPreset(",
+        "class": "excel-tool-btn",
         "data_ui": null,
         "title": null
       },
