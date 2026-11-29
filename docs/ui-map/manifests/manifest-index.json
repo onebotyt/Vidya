@@ -1,7 +1,7 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-29T09:40:16.850Z",
+  "generated_at": "2026-11-29T09:48:51.519Z",
   "total_pages": 33,
   "totals": {
     "buttons": 868,
@@ -262,7 +262,7 @@
       "route": "/faculty/sheets/editor.html",
       "title": "Spreadsheet Studio — Institutional Excel Workspace",
       "manifest_file": "docs/ui-map/manifests/fac-017.json",
-      "content_hash": "148b210a41a2",
+      "content_hash": "27a9d85de40c",
       "counts": {
         "buttons": 237,
         "modals": 29,
