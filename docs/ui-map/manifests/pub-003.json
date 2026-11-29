@@ -5,7 +5,7 @@
   "route": "/login/register/",
   "source_file": "frontend/login/register/index.html",
   "content_hash": "3e8c80962cde",
-  "last_scanned": "2026-11-29T17:48:32.014Z",
+  "last_scanned": "2026-11-29T17:57:24.299Z",
   "title": "Register — VidyaOS Campus Management",
   "purpose": "Student self-registration with branch/year onboarding",
   "shell": "Auth Shell (`register.css`)",

@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "c69447541bbd",
-  "last_scanned": "2026-11-29T17:48:31.687Z",
+  "content_hash": "85a8c6e078f0",
+  "last_scanned": "2026-11-29T17:57:24.005Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -305,6 +305,14 @@
         "title": null
       },
       {
+        "id": "btn-find-esp-usb",
+        "label": "Find ESP on USB",
+        "action": "detectViaWebSerial()",
+        "class": "btn btn-secondary btn-sm",
+        "data_ui": null,
+        "title": null
+      },
+      {
         "id": null,
         "label": "Cancel",
         "action": "closeRegisterDeviceModal()",
@@ -325,6 +333,14 @@
         "label": "&times;",
         "action": "closeEspConfigModal()",
         "class": null,
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-push-config-usb",
+        "label": "Push to ESP via USB",
+        "action": "provisionCurrentConfigViaUsb()",
+        "class": "btn btn-primary btn-sm",
         "data_ui": null,
         "title": null
       },
@@ -503,6 +519,22 @@
         "type": "text",
         "name": null,
         "placeholder": "e.g. ESP32-IT-LAB-01",
+        "handler": null,
+        "class": "form-control"
+      },
+      {
+        "id": "esp-prov-wifi-ssid",
+        "type": "text",
+        "name": null,
+        "placeholder": "e.g. Airtel_Ruby",
+        "handler": null,
+        "class": "form-control"
+      },
+      {
+        "id": "esp-prov-wifi-pass",
+        "type": "password",
+        "name": null,
+        "placeholder": "Optional",
         "handler": null,
         "class": "form-control"
       },

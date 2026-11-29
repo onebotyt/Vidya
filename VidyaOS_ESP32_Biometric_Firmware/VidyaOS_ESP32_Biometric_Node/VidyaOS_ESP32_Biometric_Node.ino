@@ -46,12 +46,17 @@ VidyaAS608Sensor    fingerprintSensor(&Serial2);
 VidyaPeripheralsUI  ui;
 WiFiMulti           wifiMulti;
 Preferences         wifiPrefs;
+Preferences         cfgPrefs;
 WiFiClient          tcpClient;
 PubSubClient        mqttClient(tcpClient);
 
 String currentConnectedSsid = WIFI_SSID;
 String defaultWifiSsid      = DEFAULT_FACTORY_WIFI_SSID;
 String defaultWifiPass      = DEFAULT_FACTORY_WIFI_PASS;
+String activeDeviceUid      = DEVICE_UID;
+String activeAesSecret      = DEVICE_AES_SECRET;
+String activeServerUrl      = VIDYAOS_SERVER_BASE_URL;
+String serialCmdBuffer      = "";
 
 unsigned long lastHeartbeatMs     = 0;
 unsigned long lastActivityMs      = 0;
@@ -137,9 +142,9 @@ static bool executeSinglePost(const String& fullUrl, const String& endpointPath,
   }
 
   http.addHeader("Content-Type", "application/json");
-  http.addHeader("X-Device-UID", DEVICE_UID);
+  http.addHeader("X-Device-UID", activeDeviceUid);
 
-  String encryptedBody = cryptoEngine.encryptJsonEnvelope(DEVICE_UID, plainJson);
+  String encryptedBody = cryptoEngine.encryptJsonEnvelope(activeDeviceUid.c_str(), plainJson);
   int httpCode = http.POST(encryptedBody);
   String respStr = http.getString();
   http.end();
@@ -187,7 +192,7 @@ bool postEncryptedToServer(const String& endpointPath, const String& plainJson, 
   }
 
   // 1. Try Primary Server Base URL
-  String primaryUrl = String(VIDYAOS_SERVER_BASE_URL) + endpointPath;
+  String primaryUrl = activeServerUrl + endpointPath;
   if (executeSinglePost(primaryUrl, endpointPath, plainJson, outDecryptedJson)) {
     return true;
   }
@@ -879,7 +884,7 @@ void maintainMqtt() {
 void publishMqttTelemetry(float battVolts, int battPct) {
   if (!ENABLE_MQTT_TELEMETRY || !mqttClient.connected()) return;
   String p = "{";
-  p += "\"device_uid\":\"" + String(DEVICE_UID) + "\",";
+  p += "\"device_uid\":\"" + activeDeviceUid + "\",";
   p += "\"battery_voltage\":" + String(battVolts, 2) + ",";
   p += "\"battery_pct\":" + String(battPct) + ",";
   p += "\"wifi_rssi\":" + String(WiFi.RSSI()) + ",";
@@ -1114,8 +1119,16 @@ void setup() {
     ui.showBootScreen("VIDYAOS TERMINAL", "Ready / Scan Finger");
   }
 
-  // 2. Initialize Crypto Engine
-  cryptoEngine.begin(DEVICE_AES_SECRET);
+  // 2. Load NVS Provisioned Cloud Credentials & Initialize Crypto Engine
+  cfgPrefs.begin("vidya_cfg", false);
+  String savedUid    = cfgPrefs.getString("uid", "");
+  String savedSecret = cfgPrefs.getString("secret", "");
+  String savedServer = cfgPrefs.getString("server", "");
+  if (savedUid.length() > 0)     activeDeviceUid = savedUid;
+  if (savedSecret.length() == 64) activeAesSecret = savedSecret;
+  if (savedServer.length() > 8)  activeServerUrl = savedServer;
+  cryptoEngine.begin(activeAesSecret.c_str());
+  Serial.printf("[CFG] Active UID: %s | Server: %s\n", activeDeviceUid.c_str(), activeServerUrl.c_str());
 
   // 3. Initialize Flash Storage (Ultra-resilient: runs RAM cache if flash not wired)
   flashStorage.begin();
@@ -1155,10 +1168,10 @@ void loop() {
   int   battPct   = ui.readBatteryPercentage(battVolts);
   bool  isOnline  = (WiFi.status() == WL_CONNECTED);
 
-  // Interactive USB Serial Commands (Press 'e' for enrollment, 'p' for ping)
-  if (Serial.available()) {
-    char ch = Serial.read();
-    if (ch == 'e' || ch == 'E') {
+  // Interactive USB Serial Commands + Web Serial Zero-Touch Provisioning
+  while (Serial.available()) {
+    char ch = (char)Serial.read();
+    if (serialCmdBuffer.length() == 0 && (ch == 'e' || ch == 'E')) {
       Serial.println(F("\n[SERIAL] >>> Manual Enrollment Triggered via USB Serial! <<<"));
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
       JsonDocument testDoc;
@@ -1170,7 +1183,7 @@ void loop() {
       testDoc["class_roll_no"] = 1;
       testDoc["official_enrollment_no"] = "2024IT001";
       handleRemoteStudentEnrollment(testDoc.as<JsonObject>());
-    } else if (ch == 'p' || ch == 'P') {
+    } else if (serialCmdBuffer.length() == 0 && (ch == 'p' || ch == 'P')) {
       Serial.println(F("\n[SERIAL] >>> Manual Heartbeat Ping Triggered! <<<"));
       lastHeartbeatMs = 0;
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
@@ -1180,12 +1193,73 @@ void loop() {
 #endif
       pDoc["source"] = "USB Serial";
       handleRemotePing(pDoc.as<JsonObject>());
-    } else if (ch == 't' || ch == 'T') {
+    } else if (serialCmdBuffer.length() == 0 && (ch == 't' || ch == 'T')) {
       int raw = digitalRead(AS608_TOUCH_WAKE_PIN);
       bool active = fingerprintSensor.isTouchActive();
       Serial.println(F("\n[SERIAL] >>> AS608 Hardware Touch Pin Diagnostic <<<"));
       Serial.printf("[TOUCH] GPIO %d Raw Value: %d | Status: %s\n",
         AS608_TOUCH_WAKE_PIN, raw, active ? "FINGER DETECTED (TOUCH ACTIVE!)" : "Idle (No finger on sensor)");
+    } else if (ch == '\n' || ch == '\r') {
+      serialCmdBuffer.trim();
+      if (serialCmdBuffer == "VIDYAOS_IDENTIFY") {
+        String mac = WiFi.macAddress();
+        String ssid = isOnline ? WiFi.SSID() : "";
+        Serial.printf("VIDYAOS_INFO:{\"uid\":\"%s\",\"mac\":\"%s\",\"fw\":\"%s\",\"wifi\":\"%s\",\"online\":%s,\"server\":\"%s\"}\n",
+          activeDeviceUid.c_str(), mac.c_str(), FIRMWARE_VERSION, ssid.c_str(), isOnline ? "true" : "false", activeServerUrl.c_str());
+      } else if (serialCmdBuffer.startsWith("VIDYAOS_PROVISION:")) {
+        String jsonPart = serialCmdBuffer.substring(18);
+#if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
+        JsonDocument pDoc;
+#else
+        DynamicJsonDocument pDoc(1024);
+#endif
+        if (deserializeJson(pDoc, jsonPart) == DeserializationError::Ok) {
+          String newUid    = pDoc["uid"]    | "";
+          String newSecret = pDoc["secret"] | "";
+          String newServer = pDoc["server"] | "";
+          String newSsid   = pDoc["ssid"]   | "";
+          String newPass   = pDoc["pass"]   | "";
+
+          if (newUid.length() > 0) {
+            activeDeviceUid = newUid;
+            cfgPrefs.putString("uid", activeDeviceUid);
+          }
+          if (newSecret.length() == 64) {
+            activeAesSecret = newSecret;
+            cfgPrefs.putString("secret", activeAesSecret);
+            cryptoEngine.begin(activeAesSecret.c_str());
+          }
+          if (newServer.length() > 8) {
+            activeServerUrl = newServer;
+            cfgPrefs.putString("server", activeServerUrl);
+          }
+          if (newSsid.length() > 0) {
+            defaultWifiSsid = newSsid;
+            defaultWifiPass = newPass;
+            wifiPrefs.putString("def_ssid", newSsid);
+            wifiPrefs.putString("def_pass", newPass);
+            WiFi.disconnect(false, false);
+            delay(100);
+            WiFi.begin(newSsid.c_str(), newPass.c_str());
+          }
+          lastHeartbeatMs = 0;
+          if (displayMutex != NULL && xSemaphoreTake(displayMutex, pdMS_TO_TICKS(200)) == pdTRUE) {
+            ui.showBootScreen("CLOUD PAIRED!", activeDeviceUid.c_str());
+            xSemaphoreGive(displayMutex);
+          }
+          ui.chimeEnrollSuccess();
+          currentUiState = UI_STATE_BANNER;
+          bannerExpireMs = millis() + 2500UL;
+          lastDisplayMs  = bannerExpireMs;
+          Serial.printf("VIDYAOS_PROVISION_OK:{\"uid\":\"%s\",\"mac\":\"%s\",\"server\":\"%s\"}\n",
+            activeDeviceUid.c_str(), WiFi.macAddress().c_str(), activeServerUrl.c_str());
+        } else {
+          Serial.println(F("VIDYAOS_PROVISION_ERR:Invalid JSON"));
+        }
+      }
+      serialCmdBuffer = "";
+    } else if (serialCmdBuffer.length() < 512) {
+      serialCmdBuffer += ch;
     }
   }
 
