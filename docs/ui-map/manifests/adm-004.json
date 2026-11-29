@@ -5,7 +5,7 @@
   "route": "/admin/audit-logs.html",
   "source_file": "frontend/admin/audit-logs/index.html",
   "content_hash": "179d2d4156b5",
-  "last_scanned": "2026-11-29T10:03:05.183Z",
+  "last_scanned": "2026-11-29T17:48:31.629Z",
   "title": "Institutional Audit Trail — Admin Console",
   "purpose": "Compliance audit trail, login attempts, grade changes, ledger edits",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
@@ -20,6 +20,16 @@
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/url",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/desktop-poll",
       "type": "INTERNAL"
     },
     {

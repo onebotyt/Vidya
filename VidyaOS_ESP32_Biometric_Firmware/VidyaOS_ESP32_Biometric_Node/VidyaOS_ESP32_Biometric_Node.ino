@@ -71,6 +71,7 @@ enum TerminalUiState {
 TerminalUiState currentUiState = UI_STATE_IDLE;
 unsigned long bannerExpireMs    = 0;
 SemaphoreHandle_t displayMutex  = NULL;
+volatile bool isBatteryLowFlag  = false;
 
 static const char* activeEnrollName = "";
 static uint16_t    activeEnrollRoll = 0;
@@ -1001,7 +1002,9 @@ void backgroundWifiSyncTask(void* pvParameters) {
 
   initMqtt();
 
-  // Asynchronous non-blocking Wi-Fi connect
+  // Asynchronous non-blocking Wi-Fi connect with automatic primary/fallback rotation
+  bool tryFallback = false;
+  bool wifiBlinkState = false;
   Serial.printf("[Core 0][WiFi] Initiating Wi-Fi connection to: %s\n", WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   unsigned long wifiAttemptStartMs = millis();
@@ -1012,17 +1015,28 @@ void backgroundWifiSyncTask(void* pvParameters) {
 
     if (!isConnected) {
       printedConnected = false;
-      ui.setWifiLed(false);
+      // Blink Wi-Fi LED while connecting/reconnecting & light up Low Battery/Amber LED
+      wifiBlinkState = !wifiBlinkState;
+      ui.setWifiLed(wifiBlinkState);
+      ui.setLowBattLed(true);
 
-      if (millis() - wifiAttemptStartMs >= 15000UL) {
-        Serial.printf("[Core 0][WiFi] Re-attempting Wi-Fi connection to: %s (status: %d)\n", WIFI_SSID, WiFi.status());
+      if (millis() - wifiAttemptStartMs >= 10000UL) {
         wifiAttemptStartMs = millis();
         WiFi.disconnect(false, false);
         delay(200);
-        WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+#if defined(FALLBACK_WIFI_SSID)
+        tryFallback = !tryFallback;
+        const char* targetSsid = tryFallback ? FALLBACK_WIFI_SSID : WIFI_SSID;
+        const char* targetPass = tryFallback ? FALLBACK_WIFI_PASS : WIFI_PASSWORD;
+#else
+        const char* targetSsid = WIFI_SSID;
+        const char* targetPass = WIFI_PASSWORD;
+#endif
+        Serial.printf("[Core 0][WiFi] Attempting Wi-Fi connection to: %s (status: %d)\n", targetSsid, WiFi.status());
+        WiFi.begin(targetSsid, targetPass);
       }
 
-      vTaskDelay(pdMS_TO_TICKS(1500));
+      vTaskDelay(pdMS_TO_TICKS(400));
       continue;
     }
 
@@ -1033,6 +1047,9 @@ void backgroundWifiSyncTask(void* pvParameters) {
 
     // ─── Wi-Fi Connected in Background ───
     ui.setWifiLed(true);
+    if (!isBatteryLowFlag) {
+      ui.setLowBattLed(false);
+    }
     currentConnectedSsid = WiFi.SSID();
 
     // 1. Maintain NTP time in background without blocking attendance
@@ -1083,6 +1100,14 @@ void setup() {
 
   // 1. Initialize Display & Peripherals
   ui.begin();
+  // Startup 4-LED All-Blink Test (3x): verifies Blue(27), Green(25), Red(4), Amber(26)
+  Serial.println(F("[BOOT][LED] Testing all 4 LEDs (Blue=27, Green=25, Red=4, Amber=26)..."));
+  for (int i = 0; i < 3; i++) {
+    ui.setAllLeds(true, true, true, true);
+    delay(350);
+    ui.turnOffAllLeds();
+    delay(250);
+  }
   if (wakeupReason == ESP_SLEEP_WAKEUP_EXT0) {
     ui.showWakingScreen(); // Prominently displays: "Ready / Scan Finger"
   } else {
@@ -1095,9 +1120,9 @@ void setup() {
   // 3. Initialize Flash Storage (Ultra-resilient: runs RAM cache if flash not wired)
   flashStorage.begin();
 
-  // 4. Initialize AS608 Fingerprint Sensor & Hardware Touch Sense
-  fingerprintSensor.initTouchPin(AS608_TOUCH_WAKE_PIN);
+  // 4. Initialize AS608 Fingerprint Sensor & Hardware Touch Sense (touch calibrated after 300ms rail stabilization)
   fingerprintSensor.begin();
+  fingerprintSensor.initTouchPin(AS608_TOUCH_WAKE_PIN);
 
   // 5. Create FreeRTOS Mutexes for thread-safe access across CPU cores
   if (flashMutex == NULL) {
@@ -1164,12 +1189,13 @@ void loop() {
     }
   }
 
-  // 1. Battery Telemetry & Low Battery Warning (Every 10 seconds)
+  // 1. Battery Telemetry & Low Battery / Wi-Fi Offline Amber LED (Every 10 seconds)
   if (millis() - lastBatteryCheckMs >= 10000UL) {
     lastBatteryCheckMs = millis();
-    if (battVolts < BATTERY_LOW_THRESHOLD_VOLTS) {
+    isBatteryLowFlag = (battVolts < BATTERY_LOW_THRESHOLD_VOLTS);
+    if (isBatteryLowFlag || !isOnline) {
       ui.setLowBattLed(true);
-      if (millis() - lastLowBattAlertMs >= 60000UL) {
+      if (isBatteryLowFlag && (millis() - lastLowBattAlertMs >= 60000UL)) {
         lastLowBattAlertMs = millis();
         ui.showLowBatteryScreen(battVolts, battPct);
         ui.beepLowBattery();
@@ -1356,6 +1382,9 @@ void loop() {
       char clockStr[16];
       getFormattedTime(dummyFull, sizeof(dummyFull), clockStr, sizeof(clockStr));
 
+      if (isOnline) {
+        ui.setWifiLed(true);
+      }
       if (displayMutex != NULL && xSemaphoreTake(displayMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
         ui.showIdleScreen(
           battPct,
@@ -1363,7 +1392,8 @@ void loop() {
           isOnline,
           clockStr,
           isOnline ? WiFi.RSSI() : -99,
-          fingerprintSensor.isAvailable
+          fingerprintSensor.isAvailable,
+          isOnline ? WiFi.SSID().c_str() : nullptr
         );
         xSemaphoreGive(displayMutex);
       }

@@ -5,7 +5,7 @@
   "route": "/admin/profile.html",
   "source_file": "frontend/admin/profile/index.html",
   "content_hash": "1b92f694290d",
-  "last_scanned": "2026-11-29T10:03:05.195Z",
+  "last_scanned": "2026-11-29T17:48:31.649Z",
   "title": "Administrator Profile &amp; Security — VidyaOS Admin Console",
   "purpose": "Administrator credentials, password rotation, active device sessions",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
@@ -20,6 +20,16 @@
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/url",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/desktop-poll",
       "type": "INTERNAL"
     },
     {

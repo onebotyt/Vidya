@@ -1,13 +1,13 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-29T10:03:05.491Z",
+  "generated_at": "2026-11-29T17:48:32.014Z",
   "total_pages": 33,
   "totals": {
     "buttons": 873,
     "modals": 203,
     "inputs": 415,
-    "apis": 319
+    "apis": 338
   },
   "pages": [
     {
@@ -20,7 +20,7 @@
         "buttons": 6,
         "modals": 2,
         "inputs": 7,
-        "apis": 8
+        "apis": 10
       }
     },
     {
@@ -33,7 +33,7 @@
         "buttons": 0,
         "modals": 0,
         "inputs": 0,
-        "apis": 9
+        "apis": 11
       }
     },
     {
@@ -46,7 +46,7 @@
         "buttons": 8,
         "modals": 2,
         "inputs": 5,
-        "apis": 8
+        "apis": 10
       }
     },
     {
@@ -59,7 +59,7 @@
         "buttons": 6,
         "modals": 0,
         "inputs": 9,
-        "apis": 8
+        "apis": 10
       }
     },
     {
@@ -72,7 +72,7 @@
         "buttons": 13,
         "modals": 2,
         "inputs": 11,
-        "apis": 8
+        "apis": 10
       }
     },
     {
@@ -85,7 +85,7 @@
         "buttons": 5,
         "modals": 2,
         "inputs": 0,
-        "apis": 8
+        "apis": 10
       }
     },
     {
@@ -106,7 +106,7 @@
       "route": "/faculty/esp32-devices.html",
       "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/hod-005.json",
-      "content_hash": "92dcd5a0311f",
+      "content_hash": "c69447541bbd",
       "counts": {
         "buttons": 43,
         "modals": 6,
@@ -267,7 +267,7 @@
         "buttons": 242,
         "modals": 30,
         "inputs": 68,
-        "apis": 16
+        "apis": 17
       }
     },
     {
@@ -306,7 +306,7 @@
         "buttons": 20,
         "modals": 8,
         "inputs": 6,
-        "apis": 10
+        "apis": 12
       }
     },
     {
@@ -397,7 +397,7 @@
         "buttons": 17,
         "modals": 1,
         "inputs": 13,
-        "apis": 9
+        "apis": 11
       }
     },
     {
@@ -423,7 +423,7 @@
         "buttons": 39,
         "modals": 6,
         "inputs": 20,
-        "apis": 14
+        "apis": 16
       }
     },
     {

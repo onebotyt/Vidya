@@ -5,7 +5,7 @@
   "route": "/admin/academic-structure.html",
   "source_file": "frontend/admin/academic-structure/index.html",
   "content_hash": "1a0972005754",
-  "last_scanned": "2026-11-29T10:03:05.159Z",
+  "last_scanned": "2026-11-29T17:48:31.607Z",
   "title": "Academic Departments &amp; Branches — Admin Console",
   "purpose": "Department, course, semester, section and room structure management",
   "shell": "Admin Shell (`nav.css`, `nav.js`)",
@@ -20,6 +20,16 @@
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/url",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/desktop-poll",
       "type": "INTERNAL"
     },
     {

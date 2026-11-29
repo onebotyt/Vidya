@@ -69,8 +69,8 @@
 // Dedicated 4 Status LED Indicators
 #define LED_WIFI_PIN                27   // Blue: Solid = Wi-Fi Connected, Blinking = Reconnecting/Offline
 #define LED_SUCCESS_PIN             25   // Green: 2.5-second hold on successful attendance
-#define LED_FAIL_PIN                26   // Red: Flashes on failed attendance or unregistered finger
-#define LED_LOW_BATT_PIN            4    // Amber: Turns ON/Blinks when battery pack < 20% (< 6.8V)
+#define LED_FAIL_PIN                4    // Red: Flashes on failed attendance or unregistered finger
+#define LED_LOW_BATT_PIN            26   // Amber: Turns ON/Blinks when battery < 20% (< 3.40V)
 
 // Backward-compatibility aliases
 #define LED_BLUE_PIN                LED_WIFI_PIN

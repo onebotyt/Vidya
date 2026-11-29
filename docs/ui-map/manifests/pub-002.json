@@ -5,7 +5,7 @@
   "route": "/login/",
   "source_file": "frontend/login/index.html",
   "content_hash": "bd4e8cb9624c",
-  "last_scanned": "2026-11-29T10:03:05.486Z",
+  "last_scanned": "2026-11-29T17:48:32.010Z",
   "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
   "purpose": "Single sign-on portal, role redirection, multi-device warning",
   "shell": "Auth Shell (`login/index.css`)",
@@ -35,6 +35,16 @@
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/url",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/desktop-poll",
       "type": "INTERNAL"
     },
     {

@@ -184,16 +184,16 @@ public:
       return 0;
     }
 
-    // Touch Sense Optimization:
-    // If the hardware touch pin is idle, throttle optical scans to prevent needless UART traffic.
-    // If touch pin is active, immediately trigger instantaneous optical capture!
-    bool touchActive = isTouchActive();
-    if (!touchActive) {
-      static uint32_t lastOpticalCheckMs = 0;
-      if (millis() - lastOpticalCheckMs < 120UL) {
-        return 0;
-      }
-      lastOpticalCheckMs = millis();
+    // Hardware Touch Sense Gate (AS608 Pin 5 / WAK on GPIO 33):
+    // Wait for hardware touch pin before running optical image capture.
+    if (!isTouchActive()) {
+      return 0;
+    }
+
+    static uint32_t lastTouchLogMs = 0;
+    if (millis() - lastTouchLogMs > 1000UL) {
+      lastTouchLogMs = millis();
+      Serial.println(F("[AS608][TOUCH] Finger detected on touch pin -> capturing print..."));
     }
 
     uint8_t p = finger.getImage();

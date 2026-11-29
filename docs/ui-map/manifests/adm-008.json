@@ -5,7 +5,7 @@
   "route": "/admin/app-settings.html",
   "source_file": "frontend/admin/app-settings/index.html",
   "content_hash": "fc3e6f40e5e5",
-  "last_scanned": "2026-11-29T10:03:05.202Z",
+  "last_scanned": "2026-11-29T17:48:31.657Z",
   "title": "Admin App Settings &amp; Preferences — VidyaOS",
   "purpose": "Admin app preferences, Google 1-Click login, update patches, appearance",
   "shell": "Admin Shell (`sidebar.css`, `header.css`)",
@@ -20,6 +20,16 @@
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/url",
+      "type": "INTERNAL"
+    },
+    {
+      "method": "GET",
+      "endpoint": ":id/auth/google/desktop-poll",
       "type": "INTERNAL"
     },
     {

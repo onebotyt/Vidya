@@ -234,7 +234,7 @@ public:
     }
     float pinVolts = (mvSum / 8.0f) / 1000.0f;
     float packVolts = pinVolts * BATTERY_DIVIDER_RATIO;
-    if (packVolts < 1.0f) return 3.95f; // Bench default if USB powered (2P 3.7V pack)
+    if (packVolts < 2.2f) return 3.95f; // Bench default if USB powered / floating ADC (no battery connected)
     return packVolts;
   }
 
@@ -501,7 +501,7 @@ public:
    * Center: Institutional Clock (10:45 AM or 10:45:12 AM)
    * Bottom: 👉 Place Finger to Scan
    */
-  void showIdleScreen(int batteryPct, float batteryVolts, bool isWifiConnected, const char* currentTimeStr, int rssi = -60, bool sensorReady = true) {
+  void showIdleScreen(int batteryPct, float batteryVolts, bool isWifiConnected, const char* currentTimeStr, int rssi = -60, bool sensorReady = true, const char* wifiSsid = nullptr) {
     if (!displayReady) return;
     display.clearDisplay();
 
@@ -512,9 +512,14 @@ public:
     display.setCursor(2, 2);
 
     if (isWifiConnected) {
-      display.print("WiFi ");
-      display.print(rssi);
-      display.print("dB");
+      if (wifiSsid && strlen(wifiSsid) > 0) {
+        char ssidBuf[12];
+        strncpy(ssidBuf, wifiSsid, 11);
+        ssidBuf[11] = '\0';
+        display.print(ssidBuf);
+      } else {
+        display.print("WiFi OK");
+      }
     } else {
       display.print("OFFLINE");
     }
@@ -522,7 +527,7 @@ public:
     char gauge[16];
     snprintf(gauge, sizeof(gauge), "%d%% %.1fV", batteryPct, batteryVolts);
     int16_t x = 128 - (strlen(gauge) * 6) - 2;
-    display.setCursor(max((int)x, 54), 2);
+    display.setCursor(max((int)x, 70), 2);
     display.print(gauge);
 
     display.setTextColor(SSD1306_WHITE);
