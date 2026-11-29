@@ -5,7 +5,7 @@
   "route": "/student/profile.html",
   "source_file": "frontend/student/profile/index.html",
   "content_hash": "b84a4d39ad20",
-  "last_scanned": "2026-11-28T19:45:07.176Z",
+  "last_scanned": "2026-11-29T08:30:58.365Z",
   "title": "Student Profile &amp; Academic Credentials — VidyaOS",
   "purpose": "Academic credentials, PRN, branch, semester, active devices",
   "shell": "Student Shell (`classroom-nav.css`, `nav.js`)",
@@ -48,6 +48,11 @@
       "method": "PUT",
       "endpoint": "/api/v1/notifications/mark-all-read",
       "type": "REST"
+    },
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases",
+      "type": "INTERNAL"
     },
     {
       "method": "GET",

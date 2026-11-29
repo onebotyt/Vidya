@@ -4,14 +4,19 @@
   "role": "Student",
   "route": "/student/dashboard.html",
   "source_file": "frontend/student/dashboard/index.html",
-  "content_hash": "293f5da8f4ae",
-  "last_scanned": "2026-11-28T19:45:06.908Z",
+  "content_hash": "38b4052a48cc",
+  "last_scanned": "2026-11-29T08:30:58.316Z",
   "title": "Student Classroom Dashboard — VidyaOS",
   "purpose": "Student classroom dashboard, enrolled courses, attendance progress",
   "shell": "Student Shell (`classroom-nav.css`, `nav.js`)",
   "states": "Desktop: multi-column course grid; Mobile: single-column cards with tap-to-enter",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases",
+      "type": "INTERNAL"
+    },
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",

@@ -1,13 +1,13 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-28T19:45:07.236Z",
+  "generated_at": "2026-11-29T08:30:58.384Z",
   "total_pages": 33,
   "totals": {
     "buttons": 849,
     "modals": 199,
     "inputs": 410,
-    "apis": 310
+    "apis": 319
   },
   "pages": [
     {
@@ -20,7 +20,7 @@
         "buttons": 6,
         "modals": 2,
         "inputs": 7,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -33,7 +33,7 @@
         "buttons": 0,
         "modals": 0,
         "inputs": 0,
-        "apis": 8
+        "apis": 9
       }
     },
     {
@@ -46,7 +46,7 @@
         "buttons": 8,
         "modals": 2,
         "inputs": 5,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -59,7 +59,7 @@
         "buttons": 6,
         "modals": 0,
         "inputs": 9,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -72,7 +72,7 @@
         "buttons": 13,
         "modals": 2,
         "inputs": 11,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -85,7 +85,7 @@
         "buttons": 5,
         "modals": 2,
         "inputs": 0,
-        "apis": 7
+        "apis": 8
       }
     },
     {
@@ -301,12 +301,12 @@
       "route": "/student/dashboard.html",
       "title": "Student Classroom Dashboard — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/stu-001.json",
-      "content_hash": "293f5da8f4ae",
+      "content_hash": "38b4052a48cc",
       "counts": {
         "buttons": 20,
         "modals": 8,
         "inputs": 6,
-        "apis": 9
+        "apis": 10
       }
     },
     {
@@ -397,7 +397,7 @@
         "buttons": 17,
         "modals": 1,
         "inputs": 13,
-        "apis": 8
+        "apis": 9
       }
     },
     {
@@ -423,7 +423,7 @@
         "buttons": 39,
         "modals": 6,
         "inputs": 20,
-        "apis": 13
+        "apis": 14
       }
     },
     {

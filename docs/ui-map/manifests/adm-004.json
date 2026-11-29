@@ -5,13 +5,18 @@
   "route": "/admin/audit-logs.html",
   "source_file": "frontend/admin/audit-logs/index.html",
   "content_hash": "179d2d4156b5",
-  "last_scanned": "2026-11-28T19:45:05.746Z",
+  "last_scanned": "2026-11-29T08:30:58.023Z",
   "title": "Institutional Audit Trail — Admin Console",
   "purpose": "Compliance audit trail, login attempts, grade changes, ledger edits",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
   "states": "Desktop: tabular event log with timestamp filters; Mobile: stacked event timeline",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases",
+      "type": "INTERNAL"
+    },
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",

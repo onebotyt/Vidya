@@ -5,13 +5,18 @@
   "route": "/admin/settings.html",
   "source_file": "frontend/admin/settings/index.html",
   "content_hash": "9c80dad34640",
-  "last_scanned": "2026-11-28T19:45:05.771Z",
+  "last_scanned": "2026-11-29T08:30:58.033Z",
   "title": "Institution Settings — Admin Console",
   "purpose": "Institutional policies, academic terms, attendance minimum thresholds",
   "shell": "Admin Shell (`admin-nav.css`, `admin-nav.js`)",
   "states": "Desktop: grouped settings form; Mobile: full-width card list with toggle controls",
   "url_parameters": [],
   "api_contracts": [
+    {
+      "method": "GET",
+      "endpoint": "https://api.github.com/repos/:id/releases",
+      "type": "INTERNAL"
+    },
     {
       "method": "GET",
       "endpoint": "https://api.github.com/repos/:id/releases/latest",
