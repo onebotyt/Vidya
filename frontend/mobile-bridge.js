@@ -10,7 +10,7 @@
   'use strict';
 
   // Current Client App Version (Stamped during CI/CD build)
-  window.VIDYAOS_APP_VERSION = '1.0.173';
+  window.VIDYAOS_APP_VERSION = '1.0.174';
 
   // 1. Cloud Backend URL
   const CLOUD_BACKEND_URL = 'https://vidyaos-backend.onrender.com';
@@ -121,7 +121,7 @@
 
       // Immediately apply to existing header and mainWrap if present
       const applyHeaderInsets = () => {
-        const hEl = document.getElementById('admin-top-header');
+        const hEl = document.getElementById('admin-top-header') || document.getElementById('gc-navbar');
         if (hEl) {
           hEl.style.paddingTop = `${sbHeight}px`;
           hEl.style.height = `${56 + sbHeight}px`;
@@ -131,6 +131,10 @@
         const mWrap = document.querySelector('.admin-main-wrap');
         if (mWrap) {
           mWrap.style.paddingTop = `${56 + sbHeight}px`;
+        }
+        const gBanner = document.getElementById('vidya-google-connect-banner');
+        if (gBanner && hEl && hEl.id === 'gc-navbar') {
+          gBanner.style.marginTop = `${56 + sbHeight}px`;
         }
       };
       applyHeaderInsets();
