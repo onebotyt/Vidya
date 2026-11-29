@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "8df87ac44f6a",
-  "last_scanned": "2026-11-29T09:18:52.411Z",
+  "content_hash": "2b9cc69fb884",
+  "last_scanned": "2026-11-29T09:23:23.261Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -1012,6 +1012,14 @@
         "title": "Type plain-English formulas like ut1+ut2+ut3=total without Excel syntax"
       },
       {
+        "id": "btn-explain-formulas",
+        "label": "Plain English",
+        "action": "openEasyFormulaModal(true)",
+        "class": "excel-action-btn-large",
+        "data_ui": null,
+        "title": "Convert &amp; view all formulas in this sheet in Plain English"
+      },
+      {
         "id": null,
         "label": "SUM()",
         "action": "insertFormulaTemplate(",
@@ -1306,6 +1314,14 @@
         "class": "btn-formula-action fx",
         "data_ui": null,
         "title": "Insert Function (fx)"
+      },
+      {
+        "id": "btn-formula-plain-toggle",
+        "label": "Plain English: ON",
+        "action": "togglePlainEnglishFormulaMode()",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": "Toggle Formula Bar between Plain English and Excel syntax"
       },
       {
         "id": "btn-add-sheet-dropdown",
@@ -2137,7 +2153,7 @@
         "id": "excel-formula-input",
         "type": "text",
         "name": null,
-        "placeholder": "Enter value, text, or formula starting with =",
+        "placeholder": "Enter value, or plain formula like ut1+ut2+ut3=total",
         "handler": "onFormulaBarInput(this.value)",
         "class": "excel-formula-input"
       },
