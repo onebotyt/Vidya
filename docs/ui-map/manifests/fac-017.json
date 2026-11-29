@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "ecaf408f4f9f",
-  "last_scanned": "2026-11-29T08:30:58.274Z",
+  "content_hash": "84f8fa333311",
+  "last_scanned": "2026-11-29T09:06:21.904Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -926,19 +926,67 @@
       },
       {
         "id": null,
-        "label": "Print Sheet",
-        "action": "window.print()",
+        "label": "Themes",
+        "action": "openTemplateGallery()",
         "class": "excel-action-btn-large",
         "data_ui": null,
-        "title": "Open Print View"
+        "title": "Choose Workbook Color Theme &amp; Style"
+      },
+      {
+        "id": "btn-layout-print-sheet",
+        "label": "Print Sheet",
+        "action": "exportSheetToPdf(getActiveSheet())",
+        "class": "excel-action-btn-large",
+        "data_ui": null,
+        "title": "Print / Export Sheet with Page Setup"
       },
       {
         "id": null,
-        "label": "Scheme Marks",
-        "action": "openEditMarksModal()",
-        "class": "excel-action-btn-large",
+        "label": "Export XLSX",
+        "action": "exportCurrentSheet(",
+        "class": "excel-tool-btn",
         "data_ui": null,
-        "title": "Configure Evaluation Scheme &amp; Marks Distribution"
+        "title": "Export Excel (.xlsx)"
+      },
+      {
+        "id": "btn-layout-fit-screen",
+        "label": "Fit to Screen",
+        "action": "toggleFitToScreen()",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": "Fit Sheet Columns to Screen"
+      },
+      {
+        "id": "btn-layout-gridlines",
+        "label": "Gridlines: View",
+        "action": "toggleGridlines()",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": "Show/Hide Screen Gridlines"
+      },
+      {
+        "id": "btn-layout-print-gridlines",
+        "label": "Gridlines: Print",
+        "action": "togglePrintGridlines()",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": "Include Gridlines When Printing"
+      },
+      {
+        "id": "btn-layout-headings",
+        "label": "Headings: ON",
+        "action": "toggleSheetHeadings()",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": "Show/Hide Column Letters (A, B, C) &amp; Row Numbers"
+      },
+      {
+        "id": "btn-layout-banner",
+        "label": "Banner: ON",
+        "action": "toggleInstitutionalBanner()",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": "Show/Hide Institutional Header Banner"
       },
       {
         "id": null,
@@ -2541,6 +2589,98 @@
           {
             "value": "date",
             "text": "Short Date"
+          }
+        ]
+      },
+      {
+        "id": "page-margins-select",
+        "title": "Page Margins",
+        "onchange": "setPageMargins(this.value)",
+        "class": "excel-select",
+        "options_count": 3,
+        "sample_options": [
+          {
+            "value": "narrow",
+            "text": "Margins: Narrow"
+          },
+          {
+            "value": "normal",
+            "text": "Margins: Normal"
+          },
+          {
+            "value": "wide",
+            "text": "Margins: Wide"
+          }
+        ]
+      },
+      {
+        "id": "page-orientation-select",
+        "title": "Page Orientation",
+        "onchange": "setPageOrientation(this.value)",
+        "class": "excel-select",
+        "options_count": 2,
+        "sample_options": [
+          {
+            "value": "landscape",
+            "text": "Landscape"
+          },
+          {
+            "value": "portrait",
+            "text": "Portrait"
+          }
+        ]
+      },
+      {
+        "id": "page-size-select",
+        "title": "Paper Size",
+        "onchange": "setPageSize(this.value)",
+        "class": "excel-select",
+        "options_count": 4,
+        "sample_options": [
+          {
+            "value": "A4",
+            "text": "Size: A4"
+          },
+          {
+            "value": "Letter",
+            "text": "Size: Letter"
+          },
+          {
+            "value": "Legal",
+            "text": "Size: Legal"
+          },
+          {
+            "value": "A3",
+            "text": "Size: A3"
+          }
+        ]
+      },
+      {
+        "id": "page-scale-select",
+        "title": "Print &amp; Sheet Scale",
+        "onchange": "setPageScale(this.value)",
+        "class": "excel-select",
+        "options_count": 5,
+        "sample_options": [
+          {
+            "value": "100",
+            "text": "Scale: 100%"
+          },
+          {
+            "value": "90",
+            "text": "Scale: 90%"
+          },
+          {
+            "value": "80",
+            "text": "Scale: 80%"
+          },
+          {
+            "value": "70",
+            "text": "Scale: 70%"
+          },
+          {
+            "value": "fit",
+            "text": "Fit to 1 Page"
           }
         ]
       },
