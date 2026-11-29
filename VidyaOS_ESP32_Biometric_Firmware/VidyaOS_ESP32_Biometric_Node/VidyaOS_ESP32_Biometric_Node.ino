@@ -1139,6 +1139,10 @@ void setup() {
   String savedUid    = cfgPrefs.getString("uid", "");
   String savedSecret = cfgPrefs.getString("secret", "");
   String savedServer = cfgPrefs.getString("server", "");
+  if (savedUid.equalsIgnoreCase("undefined") || savedUid.equalsIgnoreCase("null")) {
+    cfgPrefs.remove("uid");
+    savedUid = "";
+  }
   if (savedUid.length() > 0)     activeDeviceUid = savedUid;
   if (savedSecret.length() == 64) activeAesSecret = savedSecret;
   if (savedServer.length() > 8)  activeServerUrl = savedServer;
@@ -1248,7 +1252,7 @@ void loop() {
           String newFbSsid = pDoc["fb_ssid"] | "";
           String newFbPass = pDoc["fb_pass"] | "";
 
-          if (newUid.length() > 0) {
+          if (newUid.length() > 0 && !newUid.equalsIgnoreCase("undefined") && !newUid.equalsIgnoreCase("null")) {
             activeDeviceUid = newUid;
             cfgPrefs.putString("uid", activeDeviceUid);
           }
