@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "27a9d85de40c",
-  "last_scanned": "2026-11-29T09:48:51.420Z",
+  "content_hash": "094ce5c1a387",
+  "last_scanned": "2026-11-29T09:59:20.330Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -1445,7 +1445,7 @@
       },
       {
         "id": null,
-        "label": ".XLSX Excel Spreadsheet Native Microsoft Excel workbook (.xlsx)",
+        "label": ".XLSX Excel (.xlsx)",
         "action": "exportCurrentSheet(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1453,7 +1453,7 @@
       },
       {
         "id": null,
-        "label": ".PDF Printable Document Institutional PDF for signature &amp; audit",
+        "label": ".PDF PDF Document (.pdf)",
         "action": "exportCurrentSheet(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1461,7 +1461,7 @@
       },
       {
         "id": null,
-        "label": ".DOC Word Document Editable formatted table (.doc)",
+        "label": ".DOC Word Document (.doc)",
         "action": "exportCurrentSheet(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1469,7 +1469,7 @@
       },
       {
         "id": null,
-        "label": ".CSV Raw Data Values Comma-separated tabular text (.csv)",
+        "label": ".CSV CSV Data (.csv)",
         "action": "exportCurrentSheet(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1485,7 +1485,7 @@
       },
       {
         "id": null,
-        "label": ".XLSX Full Excel Workbook All sheets as tabs in one .xlsx file",
+        "label": ".XLSX Full Excel (.xlsx)",
         "action": "exportAllWorkbookSheets(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1493,7 +1493,7 @@
       },
       {
         "id": null,
-        "label": ".PDF Combined Printable PDF All sheets in one multi-page A4 PDF",
+        "label": ".PDF Combined PDF (.pdf)",
         "action": "exportAllWorkbookSheets(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1501,7 +1501,7 @@
       },
       {
         "id": null,
-        "label": ".DOC Combined Word Document All sheets formatted in one .doc file",
+        "label": ".DOC Combined Word (.doc)",
         "action": "exportAllWorkbookSheets(",
         "class": "export-menu-item",
         "data_ui": null,
@@ -1509,7 +1509,7 @@
       },
       {
         "id": null,
-        "label": ".CSV Combined CSV Data All sheets exported into one .csv file",
+        "label": ".CSV Combined CSV (.csv)",
         "action": "exportAllWorkbookSheets(",
         "class": "export-menu-item",
         "data_ui": null,

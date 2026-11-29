@@ -5,7 +5,7 @@
   "route": "/faculty/hod-archive/index.html",
   "source_file": "frontend/faculty/hod-archive/index.html",
   "content_hash": "4d15f383a421",
-  "last_scanned": "2026-11-29T09:48:51.449Z",
+  "last_scanned": "2026-11-29T09:59:20.361Z",
   "title": "Alumni Archive — VidyaOS",
   "purpose": "Student Alumni & Passout Archive: Graduated cohorts separated from active student roster, lifetime attendance KPIs, batch filtering, CSV export, read-only Alumni Profile modal, and deep-link handoff to `FAC-007` dossier",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`, `GlobalProfileModal`)",

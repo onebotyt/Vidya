@@ -5,7 +5,7 @@
   "route": "/faculty/students/index.html",
   "source_file": "frontend/faculty/students/index.html",
   "content_hash": "3ce234a4e94c",
-  "last_scanned": "2026-11-29T09:48:51.341Z",
+  "last_scanned": "2026-11-29T09:59:20.236Z",
   "title": "Students &amp; Academic Records — VidyaOS",
   "purpose": "Unified Single-Page Students Management & Academic Records Console (1 unified table + search + compact coursework panel): cohort lifecycle, roll sequencing, self-registration approvals, transfer/withdraw/reactivate, 30-day trash recovery, session/semester/batch academic filters, full student dossiers, and multi-format exports (passouts excluded)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`, `GlobalProfileModal`)",
