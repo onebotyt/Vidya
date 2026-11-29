@@ -121,7 +121,7 @@ static bool executeSinglePost(const String& fullUrl, const String& endpointPath,
   WiFiClientSecure secureClient;
   WiFiClient plainClient;
 
-  http.setTimeout(3500); // 3.5s responsive timeout
+  http.setTimeout(fullUrl.startsWith("https://") ? 12000 : 3500); // 12s for HTTPS cloud, 3.5s for local LAN
   bool began = false;
   if (fullUrl.startsWith("https://")) {
     secureClient.setInsecure(); // Allow HTTPS to Render without embedding CA cert
