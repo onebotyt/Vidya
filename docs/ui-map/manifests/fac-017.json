@@ -4,8 +4,8 @@
   "role": "Faculty",
   "route": "/faculty/sheets/editor.html",
   "source_file": "frontend/faculty/sheets/editor.html",
-  "content_hash": "84f8fa333311",
-  "last_scanned": "2026-11-29T09:06:21.904Z",
+  "content_hash": "8df87ac44f6a",
+  "last_scanned": "2026-11-29T09:18:52.411Z",
   "title": "Spreadsheet Studio — Institutional Excel Workspace",
   "purpose": "Dedicated Excel Spreadsheet Studio: Multi-sheet academic evaluation studio (Master Internal Evaluation, Class Tests, Assignment Marksheet, Practical Marksheet with 8-tab ribbon, formula bar, physical grid, color formatting suite, and XLSX/PDF export)",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -234,6 +234,21 @@
       },
       {
         "id": "btn-find-replace-all",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "modal-easy-formula",
+        "title": "Modal Dialog",
+        "field_count": 0
+      },
+      {
+        "id": "easy-formula-input",
+        "title": "Modal Dialog",
+        "field_count": 1
+      },
+      {
+        "id": "btn-easy-apply-row",
         "title": "Modal Dialog",
         "field_count": 0
       },
@@ -987,6 +1002,14 @@
         "class": "excel-tool-btn active",
         "data_ui": null,
         "title": "Show/Hide Institutional Header Banner"
+      },
+      {
+        "id": "btn-easy-formula",
+        "label": "Easy Formula",
+        "action": "openEasyFormulaModal()",
+        "class": "excel-action-btn-large",
+        "data_ui": null,
+        "title": "Type plain-English formulas like ut1+ut2+ut3=total without Excel syntax"
       },
       {
         "id": null,
@@ -1823,6 +1846,38 @@
       {
         "id": null,
         "label": "Icon Button",
+        "action": "closeEasyFormulaModal()",
+        "class": "btn btn-secondary btn-sm",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Cancel",
+        "action": "closeEasyFormulaModal()",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-easy-apply-row",
+        "label": "Apply to Current Row",
+        "action": "applyEasyFormula(false)",
+        "class": "excel-tool-btn",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": "btn-easy-apply-all",
+        "label": "Apply to All Rows",
+        "action": "applyEasyFormula(true)",
+        "class": "excel-tool-btn active",
+        "data_ui": null,
+        "title": null
+      },
+      {
+        "id": null,
+        "label": "Icon Button",
         "action": "closeInsertFunctionModal()",
         "class": "btn btn-secondary btn-sm",
         "data_ui": null,
@@ -2439,6 +2494,14 @@
         "class": null
       },
       {
+        "id": "easy-formula-input",
+        "type": "text",
+        "name": null,
+        "placeholder": "e.g. ut1 + ut2 + ut3 = total",
+        "handler": "previewEasyFormula()",
+        "class": "excel-input"
+      },
+      {
         "id": "insert-fn-search",
         "type": "text",
         "name": null,
@@ -2931,6 +2994,26 @@
       "title": "Modal Dialog",
       "fields": [],
       "submit_action": null
+    },
+    {
+      "id": "modal-easy-formula",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": null
+    },
+    {
+      "id": "easy-formula-input",
+      "title": "Modal Dialog",
+      "fields": [
+        "easy-formula-input"
+      ],
+      "submit_action": null
+    },
+    {
+      "id": "btn-easy-apply-row",
+      "title": "Modal Dialog",
+      "fields": [],
+      "submit_action": "closeEasyFormulaModal()"
     },
     {
       "id": "modal-insert-function",
