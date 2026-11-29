@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "eb8c02e62660",
-  "last_scanned": "2026-11-29T18:19:22.852Z",
+  "content_hash": "f74b349b8bff",
+  "last_scanned": "2026-11-29T18:32:18.926Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -532,6 +532,22 @@
       },
       {
         "id": "esp-prov-wifi-pass",
+        "type": "password",
+        "name": null,
+        "placeholder": "Enter Wi-Fi password",
+        "handler": null,
+        "class": "form-control"
+      },
+      {
+        "id": "esp-prov-fb-ssid",
+        "type": "text",
+        "name": null,
+        "placeholder": "e.g. vivot3lite",
+        "handler": null,
+        "class": "form-control"
+      },
+      {
+        "id": "esp-prov-fb-pass",
         "type": "password",
         "name": null,
         "placeholder": "Optional",

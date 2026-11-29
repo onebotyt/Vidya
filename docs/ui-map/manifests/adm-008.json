@@ -5,7 +5,7 @@
   "route": "/admin/app-settings.html",
   "source_file": "frontend/admin/app-settings/index.html",
   "content_hash": "fc3e6f40e5e5",
-  "last_scanned": "2026-11-29T18:19:22.822Z",
+  "last_scanned": "2026-11-29T18:32:18.900Z",
   "title": "Admin App Settings &amp; Preferences — VidyaOS",
   "purpose": "Admin app preferences, Google 1-Click login, update patches, appearance",
   "shell": "Admin Shell (`sidebar.css`, `header.css`)",

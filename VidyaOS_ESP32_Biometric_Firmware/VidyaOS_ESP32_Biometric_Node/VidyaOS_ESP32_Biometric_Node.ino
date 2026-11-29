@@ -53,6 +53,8 @@ PubSubClient        mqttClient(tcpClient);
 String currentConnectedSsid = WIFI_SSID;
 String defaultWifiSsid      = DEFAULT_FACTORY_WIFI_SSID;
 String defaultWifiPass      = DEFAULT_FACTORY_WIFI_PASS;
+String fallbackWifiSsid     = FALLBACK_WIFI_SSID;
+String fallbackWifiPass     = FALLBACK_WIFI_PASS;
 String activeDeviceUid      = DEVICE_UID;
 String activeAesSecret      = DEVICE_AES_SECRET;
 String activeServerUrl      = VIDYAOS_SERVER_BASE_URL;
@@ -70,7 +72,8 @@ unsigned long lastDisplayMs       = 0;
 enum TerminalUiState {
   UI_STATE_IDLE,
   UI_STATE_BANNER,
-  UI_STATE_ENROLL
+  UI_STATE_ENROLL,
+  UI_STATE_USB_CONFIG
 };
 
 TerminalUiState currentUiState = UI_STATE_IDLE;
@@ -994,8 +997,21 @@ void backgroundWifiSyncTask(void* pvParameters) {
   Serial.println(F("[Core 0] Background Wi-Fi & Cloud Sync Engine initialized."));
   
   wifiPrefs.begin(NVS_WIFI_NAMESPACE, false);
-  defaultWifiSsid = WIFI_SSID;
-  defaultWifiPass = WIFI_PASSWORD;
+  String savedDefSsid = wifiPrefs.getString("def_ssid", "");
+  String savedDefPass = wifiPrefs.getString("def_pass", "");
+  String savedFbSsid  = wifiPrefs.getString("fb_ssid", "");
+  String savedFbPass  = wifiPrefs.getString("fb_pass", "");
+  if (savedDefSsid.length() > 0) {
+    defaultWifiSsid = savedDefSsid;
+    defaultWifiPass = savedDefPass;
+  } else {
+    defaultWifiSsid = WIFI_SSID;
+    defaultWifiPass = WIFI_PASSWORD;
+  }
+  if (savedFbSsid.length() > 0) {
+    fallbackWifiSsid = savedFbSsid;
+    fallbackWifiPass = savedFbPass;
+  }
 
   WiFi.persistent(false);
   WiFi.disconnect(true, true);
@@ -1010,8 +1026,8 @@ void backgroundWifiSyncTask(void* pvParameters) {
   // Asynchronous non-blocking Wi-Fi connect with automatic primary/fallback rotation
   bool tryFallback = false;
   bool wifiBlinkState = false;
-  Serial.printf("[Core 0][WiFi] Initiating Wi-Fi connection to: %s\n", WIFI_SSID);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  Serial.printf("[Core 0][WiFi] Initiating Wi-Fi connection to: %s\n", defaultWifiSsid.c_str());
+  WiFi.begin(defaultWifiSsid.c_str(), defaultWifiPass.c_str());
   unsigned long wifiAttemptStartMs = millis();
   bool printedConnected = false;
 
@@ -1029,14 +1045,13 @@ void backgroundWifiSyncTask(void* pvParameters) {
         wifiAttemptStartMs = millis();
         WiFi.disconnect(false, false);
         delay(200);
-#if defined(FALLBACK_WIFI_SSID)
-        tryFallback = !tryFallback;
-        const char* targetSsid = tryFallback ? FALLBACK_WIFI_SSID : WIFI_SSID;
-        const char* targetPass = tryFallback ? FALLBACK_WIFI_PASS : WIFI_PASSWORD;
-#else
-        const char* targetSsid = WIFI_SSID;
-        const char* targetPass = WIFI_PASSWORD;
-#endif
+        if (fallbackWifiSsid.length() > 0) {
+          tryFallback = !tryFallback;
+        } else {
+          tryFallback = false;
+        }
+        const char* targetSsid = tryFallback ? fallbackWifiSsid.c_str() : defaultWifiSsid.c_str();
+        const char* targetPass = tryFallback ? fallbackWifiPass.c_str() : defaultWifiPass.c_str();
         Serial.printf("[Core 0][WiFi] Attempting Wi-Fi connection to: %s (status: %d)\n", targetSsid, WiFi.status());
         WiFi.begin(targetSsid, targetPass);
       }
@@ -1204,16 +1219,19 @@ void loop() {
       if (serialCmdBuffer == "VIDYAOS_IDENTIFY") {
         String mac = WiFi.macAddress();
         String ssid = isOnline ? WiFi.SSID() : "";
+        currentUiState = UI_STATE_USB_CONFIG;
         if (displayMutex != NULL && xSemaphoreTake(displayMutex, pdMS_TO_TICKS(200)) == pdTRUE) {
-          ui.showBootScreen("USB DETECTED!", activeDeviceUid.c_str());
+          ui.showBootScreen("USB CONFIG MODE", ("UID: " + activeDeviceUid).c_str());
           xSemaphoreGive(displayMutex);
+        } else {
+          ui.showBootScreen("USB CONFIG MODE", ("UID: " + activeDeviceUid).c_str());
         }
         ui.playTone(1600, 80);
-        currentUiState = UI_STATE_BANNER;
-        bannerExpireMs = millis() + 2500UL;
-        lastDisplayMs  = bannerExpireMs;
         Serial.printf("VIDYAOS_INFO:{\"uid\":\"%s\",\"mac\":\"%s\",\"fw\":\"%s\",\"wifi\":\"%s\",\"online\":%s,\"server\":\"%s\"}\n",
           activeDeviceUid.c_str(), mac.c_str(), FIRMWARE_VERSION, ssid.c_str(), isOnline ? "true" : "false", activeServerUrl.c_str());
+      } else if (serialCmdBuffer == "VIDYAOS_USB_EXIT") {
+        currentUiState = UI_STATE_IDLE;
+        lastDisplayMs = 0;
       } else if (serialCmdBuffer.startsWith("VIDYAOS_PROVISION:")) {
         String jsonPart = serialCmdBuffer.substring(18);
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
@@ -1222,11 +1240,13 @@ void loop() {
         DynamicJsonDocument pDoc(1024);
 #endif
         if (deserializeJson(pDoc, jsonPart) == DeserializationError::Ok) {
-          String newUid    = pDoc["uid"]    | "";
-          String newSecret = pDoc["secret"] | "";
-          String newServer = pDoc["server"] | "";
-          String newSsid   = pDoc["ssid"]   | "";
-          String newPass   = pDoc["pass"]   | "";
+          String newUid    = pDoc["uid"]     | "";
+          String newSecret = pDoc["secret"]  | "";
+          String newServer = pDoc["server"]  | "";
+          String newSsid   = pDoc["ssid"]    | "";
+          String newPass   = pDoc["pass"]    | "";
+          String newFbSsid = pDoc["fb_ssid"] | "";
+          String newFbPass = pDoc["fb_pass"] | "";
 
           if (newUid.length() > 0) {
             activeDeviceUid = newUid;
@@ -1241,6 +1261,12 @@ void loop() {
             activeServerUrl = newServer;
             cfgPrefs.putString("server", activeServerUrl);
           }
+          if (newFbSsid.length() > 0) {
+            fallbackWifiSsid = newFbSsid;
+            fallbackWifiPass = newFbPass;
+            wifiPrefs.putString("fb_ssid", newFbSsid);
+            wifiPrefs.putString("fb_pass", newFbPass);
+          }
           if (newSsid.length() > 0) {
             defaultWifiSsid = newSsid;
             defaultWifiPass = newPass;
@@ -1254,10 +1280,12 @@ void loop() {
           if (displayMutex != NULL && xSemaphoreTake(displayMutex, pdMS_TO_TICKS(200)) == pdTRUE) {
             ui.showBootScreen("CLOUD PAIRED!", activeDeviceUid.c_str());
             xSemaphoreGive(displayMutex);
+          } else {
+            ui.showBootScreen("CLOUD PAIRED!", activeDeviceUid.c_str());
           }
           ui.chimeEnrollSuccess();
           currentUiState = UI_STATE_BANNER;
-          bannerExpireMs = millis() + 2500UL;
+          bannerExpireMs = millis() + 3000UL;
           lastDisplayMs  = bannerExpireMs;
           Serial.printf("VIDYAOS_PROVISION_OK:{\"uid\":\"%s\",\"mac\":\"%s\",\"server\":\"%s\"}\n",
             activeDeviceUid.c_str(), WiFi.macAddress().c_str(), activeServerUrl.c_str());
