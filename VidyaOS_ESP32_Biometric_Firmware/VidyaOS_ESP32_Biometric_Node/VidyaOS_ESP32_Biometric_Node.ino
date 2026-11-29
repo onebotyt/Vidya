@@ -1204,6 +1204,14 @@ void loop() {
       if (serialCmdBuffer == "VIDYAOS_IDENTIFY") {
         String mac = WiFi.macAddress();
         String ssid = isOnline ? WiFi.SSID() : "";
+        if (displayMutex != NULL && xSemaphoreTake(displayMutex, pdMS_TO_TICKS(200)) == pdTRUE) {
+          ui.showBootScreen("USB DETECTED!", activeDeviceUid.c_str());
+          xSemaphoreGive(displayMutex);
+        }
+        ui.playTone(1600, 80);
+        currentUiState = UI_STATE_BANNER;
+        bannerExpireMs = millis() + 2500UL;
+        lastDisplayMs  = bannerExpireMs;
         Serial.printf("VIDYAOS_INFO:{\"uid\":\"%s\",\"mac\":\"%s\",\"fw\":\"%s\",\"wifi\":\"%s\",\"online\":%s,\"server\":\"%s\"}\n",
           activeDeviceUid.c_str(), mac.c_str(), FIRMWARE_VERSION, ssid.c_str(), isOnline ? "true" : "false", activeServerUrl.c_str());
       } else if (serialCmdBuffer.startsWith("VIDYAOS_PROVISION:")) {

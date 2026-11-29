@@ -1,7 +1,7 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-29T17:57:24.300Z",
+  "generated_at": "2026-11-29T18:06:19.465Z",
   "total_pages": 33,
   "totals": {
     "buttons": 875,
@@ -106,7 +106,7 @@
       "route": "/faculty/esp32-devices.html",
       "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/hod-005.json",
-      "content_hash": "85a8c6e078f0",
+      "content_hash": "2b8ee0f13bd3",
       "counts": {
         "buttons": 45,
         "modals": 6,
