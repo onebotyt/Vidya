@@ -5,7 +5,7 @@
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
   "content_hash": "f305ec65e2ed",
-  "last_scanned": "2026-11-30T03:30:31.227Z",
+  "last_scanned": "2026-11-30T03:40:59.719Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",

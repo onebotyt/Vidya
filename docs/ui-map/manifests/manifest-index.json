@@ -1,12 +1,12 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-30T03:30:31.794Z",
+  "generated_at": "2026-11-30T03:41:00.415Z",
   "total_pages": 33,
   "totals": {
-    "buttons": 876,
+    "buttons": 875,
     "modals": 203,
-    "inputs": 423,
+    "inputs": 420,
     "apis": 338
   },
   "pages": [
@@ -301,11 +301,11 @@
       "route": "/student/dashboard.html",
       "title": "Student Classroom Dashboard — VidyaOS",
       "manifest_file": "docs/ui-map/manifests/stu-001.json",
-      "content_hash": "38b4052a48cc",
+      "content_hash": "632353c410a6",
       "counts": {
-        "buttons": 20,
+        "buttons": 19,
         "modals": 8,
-        "inputs": 6,
+        "inputs": 3,
         "apis": 12
       }
     },

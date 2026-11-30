@@ -4,8 +4,8 @@
   "role": "Student",
   "route": "/student/dashboard.html",
   "source_file": "frontend/student/dashboard/index.html",
-  "content_hash": "38b4052a48cc",
-  "last_scanned": "2026-11-30T03:30:31.688Z",
+  "content_hash": "632353c410a6",
+  "last_scanned": "2026-11-30T03:41:00.183Z",
   "title": "Student Classroom Dashboard — VidyaOS",
   "purpose": "Student classroom dashboard, enrolled courses, attendance progress",
   "shell": "Student Shell (`classroom-nav.css`, `nav.js`)",
@@ -182,7 +182,7 @@
       },
       {
         "id": "submit-self-btn",
-        "label": "Submit Presence Claim →",
+        "label": "Submit PIN Attendance →",
         "action": null,
         "class": "btn btn-success",
         "data_ui": null,
@@ -270,14 +270,6 @@
       },
       {
         "id": null,
-        "label": "Submit",
-        "action": "submitManualQrToken()",
-        "class": "btn btn-primary",
-        "data_ui": null,
-        "title": null
-      },
-      {
-        "id": null,
         "label": "Remind Later",
         "action": "closeCompleteProfileModal()",
         "class": "btn btn-secondary",
@@ -311,53 +303,15 @@
         "class": "form-control"
       },
       {
-        "id": "self-qr",
-        "type": "text",
-        "name": null,
-        "placeholder": "Scan or paste QR token",
-        "handler": null,
-        "class": "form-control"
-      },
-      {
         "id": "join-invite-code",
         "type": "text",
         "name": null,
         "placeholder": "e.g. 7X9K2P",
         "handler": null,
         "class": "form-control"
-      },
-      {
-        "id": "manual-qr-token-input",
-        "type": "text",
-        "name": null,
-        "placeholder": "Paste token hash...",
-        "handler": null,
-        "class": "form-control"
       }
     ],
-    "dropdown_selectors": [
-      {
-        "id": "self-method",
-        "title": null,
-        "onchange": "toggleSelfMethod()",
-        "class": "form-select",
-        "options_count": 3,
-        "sample_options": [
-          {
-            "value": "PIN",
-            "text": "6-Digit Session PIN"
-          },
-          {
-            "value": "QR",
-            "text": "Dynamic QR Code Token"
-          },
-          {
-            "value": "BUTTON",
-            "text": "One-Tap Presence Request"
-          }
-        ]
-      }
-    ]
+    "dropdown_selectors": []
   },
   "modals_catalog": [
     {
