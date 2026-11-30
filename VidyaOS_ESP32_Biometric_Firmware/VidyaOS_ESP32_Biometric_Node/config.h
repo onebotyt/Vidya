@@ -93,7 +93,7 @@
 // ─── 3. Timing Constants & Thresholds ───────────────────────────────────────
 #define ENABLE_AUTO_SLEEP           false    // Keep awake for USB development & bench verification
 #define INACTIVITY_SLEEP_TIMEOUT_MS 120000UL // 2 minutes (120,000 ms) auto deep sleep
-#define DUPLICATE_COOLDOWN_SEC      300UL    // 5 minutes duplicate scan suppression
+#define DUPLICATE_COOLDOWN_SEC      43200UL  // 12 hours / full-day duplicate scan suppression
 #define BACKUP_TIMER_SLEEP_SEC      600ULL   // 10 minutes periodic background sync wakeup
 #define SUCCESS_LED_HOLD_MS         2500UL   // Green LED held for 2.5 seconds
 #define UNREGISTERED_HOLD_MS        2000UL   // Red LED held for 2.0 seconds

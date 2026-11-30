@@ -1535,13 +1535,25 @@ void loop() {
         nowEpoch = (millis() / 1000UL) + 1732000000UL;
       }
 
-      // Duplicate attendance prevention (check recent scans cache across deep sleep)
+      // Duplicate attendance prevention (same calendar day or 12-hour cooldown)
       bool isDuplicate = false;
+      struct tm tmNow = {};
+      bool hasRealClock = (nowEpoch > 1700000000L) && localtime_r(&nowEpoch, &tmNow);
       for (int i = 0; i < RECENT_SCANS_CACHE_SIZE; i++) {
-        if (recentScans[i].student_id == student.student_id) {
+        if (recentScans[i].student_id == student.student_id && recentScans[i].epoch_sec > 0) {
           if ((nowEpoch >= recentScans[i].epoch_sec) && ((nowEpoch - recentScans[i].epoch_sec) < DUPLICATE_COOLDOWN_SEC)) {
             isDuplicate = true;
             break;
+          }
+          if (hasRealClock && recentScans[i].epoch_sec > 1700000000UL) {
+            time_t prevEpoch = (time_t)recentScans[i].epoch_sec;
+            struct tm tmPrev = {};
+            if (localtime_r(&prevEpoch, &tmPrev)) {
+              if (tmNow.tm_year == tmPrev.tm_year && tmNow.tm_mon == tmPrev.tm_mon && tmNow.tm_mday == tmPrev.tm_mday) {
+                isDuplicate = true;
+                break;
+              }
+            }
           }
         }
       }
@@ -1633,6 +1645,10 @@ void loop() {
   }
 
   // Refreshes the idle screen every 1000ms with live ticking clock, RSSI, and battery!
+  if (isOnline) {
+    ui.setWifiLed(true);
+  }
+
   if (currentUiState == UI_STATE_IDLE) {
     if (millis() - lastDisplayMs >= 1000UL) {
       lastDisplayMs = millis();

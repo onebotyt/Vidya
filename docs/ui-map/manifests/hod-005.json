@@ -4,8 +4,8 @@
   "role": "HOD / Faculty",
   "route": "/faculty/esp32-devices.html",
   "source_file": "frontend/faculty/esp32-devices/index.html",
-  "content_hash": "f305ec65e2ed",
-  "last_scanned": "2026-11-30T03:40:59.719Z",
+  "content_hash": "21a7ad2d580f",
+  "last_scanned": "2026-11-30T08:05:54.139Z",
   "title": "Biometric Attendance &amp; Student Fingerprints — VidyaOS",
   "purpose": "Department ESP32 Biometric Terminals, AES-256-GCM Keys, Student Fingerprint Cloud Vault & Wi-Fi Management",
   "shell": "VidyaOS Semantic Shell (`variables.css`, `header.js`, `sidebar.js`)",
@@ -285,6 +285,14 @@
         "class": "esp-tab-btn",
         "data_ui": null,
         "title": null
+      },
+      {
+        "id": "btn-clear-cmd-queue",
+        "label": "Clear",
+        "action": "clearCommandQueue()",
+        "class": "btn btn-secondary btn-xs",
+        "data_ui": null,
+        "title": "Clear queued commands"
       },
       {
         "id": null,
