@@ -66,6 +66,8 @@ unsigned long lastActivityMs      = 0;
 unsigned long lastBatteryCheckMs  = 0;
 unsigned long lastLowBattAlertMs  = 0;
 unsigned long lastMqttRetryMs     = 0;
+volatile bool isServerConnected   = false;
+volatile unsigned long lastServerOkMs = 0;
 unsigned long lastWifiReconnectMs = 0;
 unsigned long lastDisplayMs       = 0;
 
@@ -195,6 +197,9 @@ static bool executeSinglePost(const String& fullUrl, const String& endpointPath,
                   respStr.c_str());
     return false;
   }
+
+  isServerConnected = true;
+  lastServerOkMs = millis();
 
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
   JsonDocument doc;
@@ -1024,6 +1029,9 @@ void sendHeartbeatAndProcessCommands() {
   String hbResp;
   if (postEncryptedToServer("/heartbeat", hbJson, hbResp)) {
     remoteLogCount = 0; // Cleared successfully upon delivery
+  isServerConnected = true;
+  lastServerOkMs = millis();
+
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
     JsonDocument doc;
 #else
@@ -1285,6 +1293,9 @@ void loop() {
     char ch = (char)Serial.read();
     if (serialCmdBuffer.length() == 0 && (ch == 'e' || ch == 'E')) {
       Serial.println(F("\n[SERIAL] >>> Manual Enrollment Triggered via USB Serial! <<<"));
+  isServerConnected = true;
+  lastServerOkMs = millis();
+
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
       JsonDocument testDoc;
 #else
@@ -1298,6 +1309,9 @@ void loop() {
     } else if (serialCmdBuffer.length() == 0 && (ch == 'p' || ch == 'P')) {
       Serial.println(F("\n[SERIAL] >>> Manual Heartbeat Ping Triggered! <<<"));
       lastHeartbeatMs = 0;
+  isServerConnected = true;
+  lastServerOkMs = millis();
+
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
       JsonDocument pDoc;
 #else
@@ -1331,6 +1345,9 @@ void loop() {
         lastDisplayMs = 0;
       } else if (serialCmdBuffer.startsWith("VIDYAOS_PROVISION:")) {
         String jsonPart = serialCmdBuffer.substring(18);
+  isServerConnected = true;
+  lastServerOkMs = millis();
+
 #if defined(ARDUINOJSON_VERSION_MAJOR) && (ARDUINOJSON_VERSION_MAJOR >= 7)
         JsonDocument pDoc;
 #else
@@ -1600,7 +1617,8 @@ void loop() {
           clockStr,
           isOnline ? WiFi.RSSI() : -99,
           fingerprintSensor.isAvailable,
-          isOnline ? WiFi.SSID().c_str() : nullptr
+          isOnline ? WiFi.SSID().c_str() : nullptr,
+          isOnline && isServerConnected && (millis() - lastServerOkMs < 20000UL)
         );
         xSemaphoreGive(displayMutex);
       }

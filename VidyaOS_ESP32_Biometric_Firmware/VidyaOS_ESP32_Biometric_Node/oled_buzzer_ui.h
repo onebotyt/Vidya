@@ -501,7 +501,7 @@ public:
    * Center: Institutional Clock (10:45 AM or 10:45:12 AM)
    * Bottom: 👉 Place Finger to Scan
    */
-  void showIdleScreen(int batteryPct, float batteryVolts, bool isWifiConnected, const char* currentTimeStr, int rssi = -60, bool sensorReady = true, const char* wifiSsid = nullptr) {
+  void showIdleScreen(int batteryPct, float batteryVolts, bool isWifiConnected, const char* currentTimeStr, int rssi = -60, bool sensorReady = true, const char* wifiSsid = nullptr, bool isServerConnected = false) {
     if (!displayReady) return;
     display.clearDisplay();
 
@@ -534,12 +534,21 @@ public:
 
     // Center: Institutional Clock (Size 2)
     display.setTextSize(2);
-    display.setCursor(16, 22);
+    display.setCursor(16, 16);
     if (currentTimeStr && strlen(currentTimeStr) > 0) {
       display.print(currentTimeStr);
     } else {
       display.print("10:45 AM");
     }
+
+    // Server Connection Status Line (Size 1)
+    display.setTextSize(1);
+    const char* srvText = isServerConnected
+      ? "Server: Connected"
+      : (isWifiConnected ? "Server: Connecting.." : "Server: Offline");
+    int16_t srvX = max(2, (int)((128 - (strlen(srvText) * 6)) / 2));
+    display.setCursor(srvX, 35);
+    display.print(srvText);
 
     // Bottom: Institutional Prompt
     display.setTextSize(1);
