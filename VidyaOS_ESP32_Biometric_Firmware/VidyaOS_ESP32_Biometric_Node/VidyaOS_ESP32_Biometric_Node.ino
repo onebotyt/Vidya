@@ -711,17 +711,35 @@ void handleScanWifiCommand(JsonObject cmd) {
 
 void handleSwitchWifiCommand(JsonObject cmd) {
   JsonObject payload = cmd["payload"].is<JsonObject>() ? cmd["payload"].as<JsonObject>() : cmd;
+  String cmdType = String((const char*)(cmd["command_type"] | ""));
   String ssid = payload["ssid"] | "";
   String pass = payload["password"] | "";
   bool isDef  = payload["is_default"] | false;
+  bool isFb   = payload["is_fallback"] | false;
+  bool switchNow = payload["switch_now"] | (cmdType != "ADD_WIFI");
 
   if (ssid.length() == 0) return;
 
-  if (isDef) {
+  if (isFb) {
+    uint32_t fbSec = payload["fallback_timeout_sec"] | 10;
+    if (fbSec < 5) fbSec = 5;
+    if (fbSec > 120) fbSec = 120;
+    wifiPrefs.putString("fb_ssid", ssid);
+    if (pass.length() > 0) wifiPrefs.putString("fb_pass", pass);
+    wifiPrefs.putUInt("fb_timeout_sec", fbSec);
+    fallbackWifiSsid = ssid;
+    if (pass.length() > 0) fallbackWifiPass = pass;
+    fallbackTimeoutMs = fbSec * 1000UL;
+  } else if (isDef) {
     wifiPrefs.putString("def_ssid", ssid);
-    wifiPrefs.putString("def_pass", pass);
+    if (pass.length() > 0) wifiPrefs.putString("def_pass", pass);
     defaultWifiSsid = ssid;
-    defaultWifiPass = pass;
+    if (pass.length() > 0) defaultWifiPass = pass;
+  }
+
+  if (!switchNow) {
+    Serial.printf("[WiFi] Saved %s Wi-Fi credentials in NVS: %s\n", isFb ? "fallback" : "primary", ssid.c_str());
+    return;
   }
 
   bool ok = connectToNetwork(ssid, pass, WIFI_CONNECT_TIMEOUT_MS);
@@ -943,6 +961,9 @@ void sendHeartbeatAndProcessCommands() {
   hbJson += "\"as608_enrolled_count\":" + String(enrolledCount) + ",";
   hbJson += "\"wifi_rssi\":" + String(WiFi.RSSI()) + ",";
   hbJson += "\"connected_ssid\":\"" + currentConnectedSsid + "\",";
+  hbJson += "\"primary_wifi_ssid\":\"" + defaultWifiSsid + "\",";
+  hbJson += "\"fallback_wifi_ssid\":\"" + fallbackWifiSsid + "\",";
+  hbJson += "\"fallback_timeout_sec\":" + String(fallbackTimeoutMs / 1000UL) + ",";
   hbJson += "\"firmware_version\":\"" + String(FIRMWARE_VERSION) + "\"";
 
   if (remoteLogCount > 0) {
