@@ -38,7 +38,7 @@
 // Base URL of the VidyaOS Node.js / Express Backend
 // Primary: Deployed Render Cloud Backend, Fallback: Local host IP on Wi-Fi
 #define VIDYAOS_SERVER_BASE_URL     "https://vidyaos-backend.onrender.com/api/v1/devices/esp32"
-#define VIDYAOS_RENDER_FALLBACK_URL "http://192.168.1.9:3000/api/v1/devices/esp32"
+#define VIDYAOS_RENDER_FALLBACK_URL "https://vidyaos-backend.onrender.com/api/v1/devices/esp32"
 
 // Unique Hardware Terminal UID & 256-Bit Shared Encryption Secret
 // Copy these exact two values from HOD Portal -> /faculty/esp32-devices/ -> config.h

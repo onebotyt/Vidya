@@ -127,35 +127,72 @@ void queueRemoteLog(const char* level, const char* tag, const String& msg) {
 }
 
 static bool executeSinglePost(const String& fullUrl, const String& endpointPath, const String& plainJson, String& outDecryptedJson) {
-  HTTPClient http;
-  WiFiClientSecure secureClient;
-  WiFiClient plainClient;
-
-  http.setTimeout(fullUrl.startsWith("https://") ? 12000 : 3500); // 12s for HTTPS cloud, 3.5s for local LAN
-  bool began = false;
-  if (fullUrl.startsWith("https://")) {
-    secureClient.setInsecure(); // Allow HTTPS to Render without embedding CA cert
-    began = http.begin(secureClient, fullUrl);
-  } else {
-    began = http.begin(plainClient, fullUrl);
-  }
-
-  if (!began) {
-    Serial.println("[HTTP] http.begin() failed for: " + fullUrl);
-    return false;
-  }
-
-  http.addHeader("Content-Type", "application/json");
-  http.addHeader("X-Device-UID", activeDeviceUid);
-
   String encryptedBody = cryptoEngine.encryptJsonEnvelope(activeDeviceUid.c_str(), plainJson);
-  int httpCode = http.POST(encryptedBody);
-  String respStr = http.getString();
-  http.end();
+  int httpCode = -1;
+  String httpErrStr = "";
+  String respStr = "";
+
+  if (fullUrl.startsWith("https://")) {
+    WiFiClientSecure* secureClient = new WiFiClientSecure();
+    if (!secureClient) {
+      Serial.println(F("[HTTP] Out of memory allocating WiFiClientSecure"));
+      return false;
+    }
+    secureClient->setInsecure();
+    secureClient->setHandshakeTimeout(15);
+    {
+      HTTPClient http;
+      http.setTimeout(15000);
+      http.setConnectTimeout(10000);
+      if (!http.begin(*secureClient, fullUrl)) {
+        Serial.println("[HTTP] http.begin() failed for: " + fullUrl);
+        delete secureClient;
+        return false;
+      }
+      http.addHeader("Content-Type", "application/json");
+      http.addHeader("X-Device-UID", activeDeviceUid);
+      httpCode = http.POST(encryptedBody);
+      if (httpCode > 0) {
+        respStr = http.getString();
+      } else {
+        httpErrStr = http.errorToString(httpCode);
+      }
+      http.end();
+    } // http destroyed BEFORE secureClient is deleted!
+    delete secureClient;
+  } else {
+    WiFiClient plainClient;
+    HTTPClient http;
+    http.setTimeout(3500);
+    http.setConnectTimeout(3500);
+    if (!http.begin(plainClient, fullUrl)) {
+      Serial.println("[HTTP] http.begin() failed for: " + fullUrl);
+      return false;
+    }
+    http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-Device-UID", activeDeviceUid);
+    httpCode = http.POST(encryptedBody);
+    if (httpCode > 0) {
+      respStr = http.getString();
+    } else {
+      httpErrStr = http.errorToString(httpCode);
+    }
+    http.end();
+  }
 
   if (httpCode < 200 || httpCode >= 300) {
-    Serial.printf("[HTTP] POST %s FAILED -> code=%d, body=%s\n",
-                  endpointPath.c_str(), httpCode, respStr.c_str());
+    IPAddress resolvedIp;
+    bool dnsOk = WiFi.hostByName("vidyaos-backend.onrender.com", resolvedIp);
+    Serial.printf("[HTTP] POST %s FAILED -> code=%d (%s), ssid=%s, ip=%s, dns=%s, resolved=%s, heap=%u, body=%s\n",
+                  endpointPath.c_str(),
+                  httpCode,
+                  httpErrStr.c_str(),
+                  WiFi.SSID().c_str(),
+                  WiFi.localIP().toString().c_str(),
+                  WiFi.dnsIP().toString().c_str(),
+                  dnsOk ? resolvedIp.toString().c_str() : "DNS_FAIL",
+                  (unsigned int)ESP.getFreeHeap(),
+                  respStr.c_str());
     return false;
   }
 
@@ -1075,6 +1112,7 @@ void backgroundWifiSyncTask(void* pvParameters) {
   bool tryFallback = false;
   bool wifiBlinkState = false;
   Serial.printf("[Core 0][WiFi] Initiating Wi-Fi connection to: %s\n", defaultWifiSsid.c_str());
+  WiFi.setDNS(IPAddress(8, 8, 8, 8), IPAddress(1, 1, 1, 1));
   WiFi.begin(defaultWifiSsid.c_str(), defaultWifiPass.c_str());
   unsigned long wifiAttemptStartMs = millis();
   bool printedConnected = false;
@@ -1111,7 +1149,9 @@ void backgroundWifiSyncTask(void* pvParameters) {
 
     if (!printedConnected) {
       printedConnected = true;
-      Serial.printf("[Core 0][WiFi] CONNECTED! IP: %s, RSSI: %d dBm\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+      WiFi.setDNS(IPAddress(8, 8, 8, 8), IPAddress(1, 1, 1, 1));
+      Serial.printf("[Core 0][WiFi] CONNECTED! IP: %s, RSSI: %d dBm, DNS: %s\n",
+                    WiFi.localIP().toString().c_str(), WiFi.RSSI(), WiFi.dnsIP().toString().c_str());
     }
 
     // ─── Wi-Fi Connected in Background ───
@@ -1128,13 +1168,17 @@ void backgroundWifiSyncTask(void* pvParameters) {
       configTime(19800, 0, "pool.ntp.org", "time.nist.gov");
     }
 
-    // 2. Synchronize Unsynced Offline Attendance Records to Server
-    if (flashMutex != NULL && xSemaphoreTake(flashMutex, pdMS_TO_TICKS(500)) == pdTRUE) {
-      uint32_t unsynced = flashStorage.getUnsyncedCount();
-      xSemaphoreGive(flashMutex);
+    // 2. Synchronize Unsynced Offline Attendance Records to Server (with 10s backoff on failure)
+    static unsigned long lastOfflineSyncMs = 0;
+    if (millis() - lastOfflineSyncMs >= 10000UL) {
+      if (flashMutex != NULL && xSemaphoreTake(flashMutex, pdMS_TO_TICKS(500)) == pdTRUE) {
+        uint32_t unsynced = flashStorage.getUnsyncedCount();
+        xSemaphoreGive(flashMutex);
 
-      if (unsynced > 0) {
-        syncOfflineQueueToServer();
+        if (unsynced > 0) {
+          lastOfflineSyncMs = millis();
+          syncOfflineQueueToServer();
+        }
       }
     }
 
@@ -1218,7 +1262,7 @@ void setup() {
   xTaskCreatePinnedToCore(
     backgroundWifiSyncTask,
     "WifiSyncTask",
-    10240,
+    16384,
     NULL,
     1,
     &wifiSyncTaskHandle,
