@@ -23,8 +23,8 @@
 #define VIDYAOS_ESP32_CONFIG_H
 
 // ─── 1. Wi-Fi & Institutional Server Configuration ──────────────────────────
-#define WIFI_SSID                   "Airtel_Ruby"
-#define WIFI_PASSWORD               "Rubyblack@567"
+#define WIFI_SSID                   "Airtel_neer_3811"
+#define WIFI_PASSWORD               "air56914"
 
 // Secondary / Fallback Wi-Fi Credentials (Phone Hotspot)
 #define FALLBACK_WIFI_SSID          "vivot3lite"

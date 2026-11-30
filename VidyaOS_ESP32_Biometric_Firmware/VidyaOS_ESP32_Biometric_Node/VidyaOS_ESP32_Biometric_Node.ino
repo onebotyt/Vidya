@@ -1038,6 +1038,32 @@ void sendHeartbeatAndProcessCommands() {
     DynamicJsonDocument doc(2048);
 #endif
     if (deserializeJson(doc, hbResp) == DeserializationError::Ok) {
+      if (doc["server_time"].is<const char*>()) {
+        const char* srvIso = doc["server_time"];
+        int yr = 0, mo = 0, dy = 0, hr = 0, mn = 0, sc = 0;
+        if (sscanf(srvIso, "%d-%d-%dT%d:%d:%d", &yr, &mo, &dy, &hr, &mn, &sc) == 6 && yr >= 2024) {
+          struct tm tmUtc = {};
+          tmUtc.tm_year = yr - 1900;
+          tmUtc.tm_mon  = mo - 1;
+          tmUtc.tm_mday = dy;
+          tmUtc.tm_hour = hr;
+          tmUtc.tm_min  = mn;
+          tmUtc.tm_sec  = sc;
+          // Convert UTC struct tm to epoch without TZ offset, then apply IST (+05:30)
+          setenv("TZ", "UTC0", 1);
+          tzset();
+          time_t epochUtc = mktime(&tmUtc);
+          setenv("TZ", "IST-5:30", 1);
+          tzset();
+          time_t nowSec = time(nullptr);
+          if (nowSec < 1700000000L || labs((long)(nowSec - epochUtc)) > 10) {
+            struct timeval tv = { .tv_sec = epochUtc, .tv_usec = 0 };
+            settimeofday(&tv, nullptr);
+            Serial.printf("[TIME] Synced RTC from server_time (%s)\n", srvIso);
+          }
+        }
+      }
+
       uint16_t cloudCount = doc["cloud_template_count"] | 0;
       static bool initialSyncDone = false;
       if (cloudCount > 0 && enrolledCount == 0 && !initialSyncDone) {
@@ -1090,6 +1116,12 @@ void backgroundWifiSyncTask(void* pvParameters) {
   String savedDefPass = wifiPrefs.getString("def_pass", "");
   String savedFbSsid  = wifiPrefs.getString("fb_ssid", "");
   String savedFbPass  = wifiPrefs.getString("fb_pass", "");
+  if (savedDefSsid == "Airtel_Ruby") {
+    savedDefSsid = WIFI_SSID;
+    savedDefPass = WIFI_PASSWORD;
+    wifiPrefs.putString("def_ssid", savedDefSsid);
+    wifiPrefs.putString("def_pass", savedDefPass);
+  }
   if (savedDefSsid.length() > 0) {
     defaultWifiSsid = savedDefSsid;
     defaultWifiPass = savedDefPass;
@@ -1169,11 +1201,13 @@ void backgroundWifiSyncTask(void* pvParameters) {
     }
     currentConnectedSsid = WiFi.SSID();
 
-    // 1. Maintain NTP time in background without blocking attendance
+    // 1. Maintain NTP time in background (retry every 15s until synced, then every 30m)
     static unsigned long lastNtpSyncMs = 0;
-    if (millis() - lastNtpSyncMs >= 1800000UL || lastNtpSyncMs == 0) {
+    bool timeSynced = (time(nullptr) > 1700000000L);
+    unsigned long ntpInterval = timeSynced ? 1800000UL : 15000UL;
+    if (millis() - lastNtpSyncMs >= ntpInterval || lastNtpSyncMs == 0) {
       lastNtpSyncMs = millis();
-      configTime(19800, 0, "pool.ntp.org", "time.nist.gov");
+      configTime(19800, 0, "pool.ntp.org", "time.google.com", "time.cloudflare.com");
     }
 
     // 2. Synchronize Unsynced Offline Attendance Records to Server (with 10s backoff on failure)
