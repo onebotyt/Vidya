@@ -1,7 +1,7 @@
 {
   "generator": "UIMS (UI Manifest & Contract Extractor)",
   "version": "1.0.0",
-  "generated_at": "2026-11-30T08:05:54.910Z",
+  "generated_at": "2026-12-02T11:45:04.265Z",
   "total_pages": 33,
   "totals": {
     "buttons": 876,
@@ -405,7 +405,7 @@
       "route": "/ or /landing/",
       "title": "VidyaOS — Institutional Campus & Academic Operating System",
       "manifest_file": "docs/ui-map/manifests/pub-001.json",
-      "content_hash": "29c782dc8343",
+      "content_hash": "16466a6380b1",
       "counts": {
         "buttons": 2,
         "modals": 0,
@@ -418,7 +418,7 @@
       "route": "/login/",
       "title": "VidyaOS | UGIP Nainital — Institutional Sign In",
       "manifest_file": "docs/ui-map/manifests/pub-002.json",
-      "content_hash": "bd4e8cb9624c",
+      "content_hash": "d6928aac8242",
       "counts": {
         "buttons": 39,
         "modals": 6,
